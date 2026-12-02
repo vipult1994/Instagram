@@ -1,6 +1,6 @@
 # Live Light Legends — GitHub cloud autopublisher
 
-A cloud-only GitHub Actions workflow configured to publish one carousel at the start of every hour in **Europe/Dublin** to **@lamplightlegendstv**. It uses Meta's newer Instagram API with Unified Login and a System-user access token (SUAT). It does not require your Mac to be on.
+A cloud-only GitHub Actions workflow configured to publish one Instagram carousel and one corresponding YouTube Short at the start of every hour in **Europe/Dublin**. It publishes to Instagram **@lamplightlegendstv** and the YouTube channel **Live Light Legends** (`UC8V5edY-YK1KGGmQBHTnvRg`). Your Mac does not need to be on.
 
 ## What this version does
 
@@ -12,7 +12,9 @@ A cloud-only GitHub Actions workflow configured to publish one carousel at the s
 - Commits rendered media into this public repository so Meta can fetch the image URLs.
 - Publishes via Meta's Instagram API with Unified Login (`graph.facebook.com` and the `instagram_basic` / `instagram_content_publish` permissions).
 - Records published story IDs, unique fact IDs, exact carousel-text fingerprints, and used Commons artwork titles. It refuses to repeat a story, re-use a registered fact ID, re-publish identical carousel text, or re-use an already published Commons artwork.
-- Stores each run's media under a unique date/time/story folder so hourly posts do not overwrite previous post files.
+- Stores each run's Instagram media under a unique date/time/story folder so hourly posts do not overwrite previous post files.
+- Converts each successfully published carousel into a silent 30-second vertical MP4 Short (six 5-second scenes, gentle zoom, blurred vertical background, existing text and credits).
+- Uploads the oldest pending Short to the exact YouTube channel ID after verifying the Google-authorised channel. YouTube upload is skipped until OAuth credentials are added as GitHub Actions secrets; Instagram publishing continues independently.
 
 ## Configure secrets before publishing
 
@@ -29,20 +31,51 @@ Never put tokens in files, commits, issues, or chat messages. The repository is 
 1. Confirm the Instagram account is Creator or Business.
 2. Create/configure a Meta developer app with **Manage messaging & content on Instagram → API setup with Unified Login**. Create a configuration using a system-user access token, Never expiration, the Instagram asset, and `instagram_basic` + `instagram_content_publish`. Add `@lamplightlegendstv` as an Instagram Tester and accept the invitation, then generate the SUAT.
 3. Add the `INSTAGRAM_ACCESS_TOKEN` Actions secret above.
-4. A safe preview is also generated automatically when `publish.py`, `content.json` or this README changes. You can inspect it in the repository's `media/YYYY-MM-DD/` folder. Alternatively, open **Actions → Live Light Legends daily carousel → Run workflow**. Leave **Publish to Instagram now?** set to false for a safe dry run. This validates the SUAT, confirms the account ID and username, renders the six slides, and commits the images without publishing.
-5. Review the generated images in the `media/` folder in the repository. When ready for a real public post, run the workflow again and set **Publish to Instagram now?** to true.
-6. Live scheduled publishing is enabled for the start of every hour in Europe/Dublin. GitHub scheduled runs are best-effort and may be delayed; they are not guaranteed to publish at the exact minute. The timezone setting follows Irish daylight-saving changes.
+4. A safe preview is also generated automatically when `publish.py`, `content.json` or this README changes. You can inspect it in the repository's `media/YYYY-MM-DD/` folder. Alternatively, open **Actions → Live Light Legends Instagram + YouTube → Run workflow**. Leave **Publish to Instagram now?** set to false for a safe dry run. This validates the SUAT, confirms the account ID and username, renders the six slides, and commits the images without publishing.
+5. Review the generated images in the `media/` folder in the repository. When ready for a real public post, run the workflow again and set **Publish to Instagram immediately?** to true.
+6. Live scheduled Instagram publishing is enabled for the start of every hour in Europe/Dublin. GitHub scheduled runs are best-effort and may be delayed; they are not guaranteed to publish at the exact minute. The timezone setting follows Irish daylight-saving changes.
 
 **Duplicate protection:** Every story must have unique `fact_ids`. The workflow rejects duplicate fact IDs inside the queue, skips any story whose fact IDs have already been published, and records story IDs, exact carousel-text hashes and used image titles after a successful post. This is a strong editorial guard, not an automatic fact-checker: new stories still need human research, accurate citations and genuinely distinct claim IDs. Rephrased claims can still be semantically similar even when their IDs differ.
 
 **Queue limit:** The starter library currently contains seven unique stories (28 registered fact IDs). The workflow publishes one queued story per hourly run and then stops when the queue is exhausted. It will not recycle those seven stories. Add genuinely new, fact-checked stories with unique fact IDs to keep the schedule supplied. An hourly cadence could mean up to 24 feed carousels a day; this is aggressive and may be treated as repetitive/high-frequency activity by Instagram, so monitor account status and engagement. Instagram's Community Guidelines prohibit repetitive content and very high-frequency activity.
 
+## Connect the YouTube channel
+
+The target channel ID is `UC8V5edY-YK1KGGmQBHTnvRg`. The workflow will refuse to upload if the Google OAuth account does not return this exact channel.
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create or select a project.
+2. In **APIs & Services → Library**, enable **YouTube Data API v3**.
+3. In **Google Auth Platform → Audience**, configure an External app if you are using a personal Google account and add the Google account that manages the channel as a test user while setting up.
+4. In **Google Auth Platform → Clients**, create an OAuth client ID of type **Desktop app** and download its JSON file. Save it locally as `client_secret.json`.
+5. Install the project requirements on your Mac and run the one-time authorisation helper:
+
+   ```bash
+   python3 -m pip install -r requirements.txt
+   python3 authorize_youtube.py ~/Downloads/client_secret.json
+   ```
+
+   A browser opens. Sign in with the Google account that owns or manages the target channel and grant YouTube upload/read access. The helper verifies the channel ID and saves `youtube_token.json` locally.
+6. In GitHub **Settings → Secrets and variables → Actions → Secrets**, add these three repository secrets using values from `youtube_token.json`:
+   - `YOUTUBE_CLIENT_ID` — `client_id`
+   - `YOUTUBE_CLIENT_SECRET` — `client_secret`
+   - `YOUTUBE_REFRESH_TOKEN` — `refresh_token`
+
+   Never commit or share `client_secret.json` or `youtube_token.json`. Both are listed in `.gitignore`.
+7. Set the OAuth app's publishing status to **In production** before relying on long-running automation. Google says refresh tokens for External apps left in **Testing** expire after seven days when using YouTube scopes. An unverified-app warning may appear during personal authorisation; use only your own OAuth project and your own channel.
+
+Until all three YouTube secrets are configured, the YouTube step logs a skip and Instagram continues publishing. Once connected, each live run uploads the oldest unpublished Short from the Instagram publication history. YouTube videos are set to **Public**. A failed YouTube upload stays pending and can be retried on a later hourly run.
+
+The YouTube API's default quota currently allows 100 video uploads per day; our hourly workflow is below that limit. The API quota is a platform allowance, not a promise that hourly public posting is advisable. Monitor audience response and channel status.
+
 ## Files
 
 - `.github/workflows/daily.yml` — schedule and manual trigger.
-- `publish.py` — image rendering and Meta carousel publishing.
+- `publish.py` — image rendering, Meta carousel publishing, and publication-history tracking.
+- `youtube_upload.py` — creates a 30-second vertical MP4 from the archived slides and uploads the oldest pending Short.
+- `authorize_youtube.py` — one-time local Google OAuth setup; credentials are never committed.
+- `youtube_state.json` — tracks successful YouTube uploads to prevent duplicates.
 - `content.json` — seven reviewed starter stories, each with six slides, caption, hashtags, and source note.
-- `requirements.txt` — Python dependencies.
+- `requirements.txt` — Python and Google API dependencies.
 
 ## Editorial queue
 
@@ -63,3 +96,6 @@ Official references:
 - https://developers.facebook.com/docs/instagram-platform/
 - https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/content-publishing/
 - https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+- https://developers.google.com/youtube/data/guides/uploading_a_video
+- https://developers.google.com/identity/protocols/oauth2/web-server
+- https://developers.google.com/identity/protocols/oauth2
