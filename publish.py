@@ -111,20 +111,25 @@ def allowed_license(name):
 
 
 def commons_artwork(query, excluded_titles=None):
-    """Find a large Wikimedia Commons image with a reusable PD/CC BY/CC BY-SA licence."""
+    """Fetch one Commons file (exact File: title) or find a reusable image by search."""
     excluded_titles = excluded_titles or set()
     try:
-        search = SESSION.get(
-            COMMONS_API,
-            params={
-                "action": "query", "list": "search", "srnamespace": 6,
-                "srsearch": query, "srlimit": 12, "format": "json"
-            },
-            timeout=30,
-        )
-        search.raise_for_status()
-        hits = search.json().get("query", {}).get("search", [])
-        titles = [hit.get("title") for hit in hits if hit.get("title")]
+        if query.startswith("File:"):
+            titles = [query]
+        else:
+            search = SESSION.get(
+                COMMONS_API,
+                params={
+                    "action": "query", "list": "search", "srnamespace": 6,
+                    "srsearch": query, "srlimit": 30, "format": "json"
+                },
+                timeout=30,
+            )
+            search.raise_for_status()
+            hits = search.json().get("query", {}).get("search", [])
+            titles = [hit.get("title") for hit in hits if hit.get("title")]
+            print(f"Commons search {query!r}: {len(titles)} file candidates")
+        titles = [title for title in titles if title not in excluded_titles]
         if not titles:
             return None
 
@@ -132,28 +137,29 @@ def commons_artwork(query, excluded_titles=None):
             COMMONS_API,
             params={
                 "action": "query", "prop": "imageinfo", "titles": "|".join(titles),
-                "iiprop": "url|extmetadata", "iiurlwidth": 1800, "format": "json"
+                "iiprop": "url|extmetadata", "iiurlwidth": 2000, "format": "json"
             },
             timeout=30,
         )
         metadata_response.raise_for_status()
         pages = metadata_response.json().get("query", {}).get("pages", {})
-        by_title = {page.get("title"): page for page in pages.values()}
-
-        for title in titles:
-            if title in excluded_titles:
-                continue
-            page = by_title.get(title, {})
+        candidates = sorted(
+            pages.values(),
+            key=lambda page: titles.index(page.get("title")) if page.get("title") in titles else len(titles)
+        )
+        for page in candidates:
             info_list = page.get("imageinfo", [])
             if not info_list:
                 continue
             info = info_list[0]
             meta = info.get("extmetadata", {})
-            licence = clean_meta(meta.get("LicenseShortName"))
+            licence = clean_meta(meta.get("LicenseShortName")) or clean_meta(meta.get("UsageTerms"))
             if not allowed_license(licence):
+                print(f"Skipping {page.get('title')}: licence not accepted ({licence or 'not supplied'})")
                 continue
             width, height = int(info.get("width", 0)), int(info.get("height", 0))
-            if width < 650 or height < 450 or width * height < 500000:
+            if width < 400 or height < 400 or width * height < 300000:
+                print(f"Skipping {page.get('title')}: insufficient resolution {width}x{height}")
                 continue
             image_url = info.get("thumburl") or info.get("url")
             if not image_url or not image_url.startswith("https://"):
@@ -162,16 +168,16 @@ def commons_artwork(query, excluded_titles=None):
             image_response.raise_for_status()
             image = ImageOps.exif_transpose(Image.open(__import__("io").BytesIO(image_response.content))).convert("RGB")
             artist = clean_meta(meta.get("Artist")) or clean_meta(meta.get("Credit")) or "Author not stated"
-            page_url = info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/" + quote(title.replace(" ", "_")))
+            page_url = info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/" + quote(page.get("title", "").replace(" ", "_")))
             return {
                 "image": image,
-                "title": title.replace("File:", ""),
+                "title": page.get("title", "").replace("File:", ""),
                 "artist": artist[:120],
                 "license": licence or "Public domain",
                 "page_url": page_url,
             }
     except Exception as exc:
-        print(f"Wikimedia Commons search failed for {query!r}: {exc}")
+        print(f"Wikimedia Commons fetch failed for {query!r}: {type(exc).__name__}: {exc}")
     return None
 
 
