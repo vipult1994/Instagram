@@ -21,6 +21,36 @@ today = datetime.now(TZ).date().isoformat()
 if not IG_ID.strip() or not TOKEN.strip():
     raise RuntimeError("Instagram account ID or access token is empty. Configure both GitHub Actions secrets.")
 
+EXPECTED_USERNAME = os.getenv("INSTAGRAM_USERNAME", "lamplightlegendstv").lstrip("@").lower()
+base = f"https://graph.instagram.com/{VERSION}"
+
+# Validate the access token against the requested profile before creating any media.
+profile_response = requests.get(
+    f"{base}/me",
+    params={"fields": "user_id,username", "access_token": TOKEN},
+    timeout=30,
+)
+if not profile_response.ok:
+    raise RuntimeError(
+        f"Could not validate Instagram account (HTTP {profile_response.status_code}). "
+        "Check the access token and instagram_business_basic permission."
+    )
+profile = profile_response.json()
+actual_user_id = str(profile.get("user_id", ""))
+actual_username = str(profile.get("username", "")).lstrip("@").lower()
+if not actual_user_id or not actual_username:
+    raise RuntimeError("Meta did not return user_id and username for the authorised Instagram account.")
+if actual_username != EXPECTED_USERNAME:
+    raise RuntimeError(
+        f"Wrong Instagram account authorised: @{actual_username}. "
+        f"This workflow is locked to @{EXPECTED_USERNAME}; no post was created."
+    )
+if actual_user_id != str(IG_ID):
+    raise RuntimeError(
+        "INSTAGRAM_USER_ID does not match the authorised account's user_id. "
+        "Use the user_id returned by GET /me?fields=user_id,username."
+    )
+
 state_path = ROOT / "state.json"
 state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"published_ids": []}
 items = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
@@ -112,9 +142,6 @@ subprocess.run(
     check=False,
 )
 subprocess.run(["git", "push"], cwd=ROOT, check=True)
-
-base = f"https://graph.instagram.com/{VERSION}"
-
 
 def api_post(endpoint, data):
     response = requests.post(
