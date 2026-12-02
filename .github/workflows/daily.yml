@@ -1,6 +1,12 @@
 name: Live Light Legends daily carousel
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "publish.py"
+      - "content.json"
+      - "README.md"
   schedule:
     - cron: "0 20 * * *"
       timezone: "Europe/Dublin"
