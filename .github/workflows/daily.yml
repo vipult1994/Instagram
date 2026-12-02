@@ -72,7 +72,7 @@ jobs:
           PUBLISH_ENABLED: ${{ (github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && inputs.publish_now) }}
         run: python publish.py
 
-      - name: Build a YouTube Short preview (no publishing)
+      - name: Build a narrated, sound-designed YouTube Short preview (no publishing)
         if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.publish_now) }}
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
@@ -83,7 +83,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: youtube-short-preview-${{ github.run_id }}
-          path: youtube-short-preview.mp4
+          path: |
+            youtube-short-preview.mp4
+            youtube-short-preview-notes.txt
           if-no-files-found: error
           retention-days: 7
 
@@ -95,4 +97,5 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           PUBLISH_ENABLED: ${{ (github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && inputs.publish_now) }}
+          YOUTUBE_PUBLISH_APPROVED: "false"
         run: python youtube_upload.py
