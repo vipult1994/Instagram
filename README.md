@@ -1,6 +1,6 @@
 # Live Light Legends — GitHub cloud autopublisher
 
-A cloud-only GitHub Actions workflow configured to run hourly in **Europe/Dublin** for **@lamplightlegendstv**. It uses Meta's newer Instagram API with Unified Login and a System-user access token (SUAT). It does not require your Mac to be on.
+A cloud-only GitHub Actions workflow configured to publish one carousel at the start of every hour in **Europe/Dublin** to **@lamplightlegendstv**. It uses Meta's newer Instagram API with Unified Login and a System-user access token (SUAT). It does not require your Mac to be on.
 
 ## What this version does
 
@@ -11,7 +11,8 @@ A cloud-only GitHub Actions workflow configured to run hourly in **Europe/Dublin
 - Refuses to publish if it cannot find six verified usable images; it no longer substitutes abstract shapes or text-only cards.
 - Commits rendered media into this public repository so Meta can fetch the image URLs.
 - Publishes via Meta's Instagram API with Unified Login (`graph.facebook.com` and the `instagram_basic` / `instagram_content_publish` permissions).
-- Records published story IDs to avoid repeats and stops safely when the queue is exhausted.
+- Records published story IDs, unique fact IDs, exact carousel-text fingerprints, and used Commons artwork titles. It refuses to repeat a story, re-use a registered fact ID, re-publish identical carousel text, or re-use an already published Commons artwork.
+- Stores each run's media under a unique date/time/story folder so hourly posts do not overwrite previous post files.
 
 ## Configure secrets before publishing
 
@@ -30,11 +31,11 @@ Never put tokens in files, commits, issues, or chat messages. The repository is 
 3. Add the `INSTAGRAM_ACCESS_TOKEN` Actions secret above.
 4. A safe preview is also generated automatically when `publish.py`, `content.json` or this README changes. You can inspect it in the repository's `media/YYYY-MM-DD/` folder. Alternatively, open **Actions → Live Light Legends daily carousel → Run workflow**. Leave **Publish to Instagram now?** set to false for a safe dry run. This validates the SUAT, confirms the account ID and username, renders the six slides, and commits the images without publishing.
 5. Review the generated images in the `media/` folder in the repository. When ready for a real public post, run the workflow again and set **Publish to Instagram now?** to true.
-6. Scheduled triggers are configured for the start of every hour in Europe/Dublin. GitHub scheduled runs are best-effort and may be delayed; they are not guaranteed to publish at the exact minute. The timezone setting follows Irish daylight-saving changes.
+6. Live scheduled publishing is enabled for the start of every hour in Europe/Dublin. GitHub scheduled runs are best-effort and may be delayed; they are not guaranteed to publish at the exact minute. The timezone setting follows Irish daylight-saving changes.
 
-**Publishing safety:** Scheduled runs are initially gated OFF. The repository variable `PUBLISH_DAILY` must be set to `true` under **Settings → Secrets and variables → Actions → Variables** before scheduled runs can publish. Leave it unset/false to keep hourly scheduled runs from publishing.
+**Duplicate protection:** Every story must have unique `fact_ids`. The workflow rejects duplicate fact IDs inside the queue, skips any story whose fact IDs have already been published, and records story IDs, exact carousel-text hashes and used image titles after a successful post. This is a strong editorial guard, not an automatic fact-checker: new stories still need human research, accurate citations and genuinely distinct claim IDs. Rephrased claims can still be semantically similar even when their IDs differ.
 
-**Important queue limit:** The starter library currently contains seven unique stories. The script deliberately refuses to repeat a story and stops when the queue is exhausted. An hourly live schedule would require 24 fresh stories for each full day (144 slides daily); do not enable `PUBLISH_DAILY` for hourly posting until the editorial queue has been expanded and reviewed. The workflow setting has been changed to hourly, but scheduled publishing remains disabled.
+**Queue limit:** The starter library currently contains seven unique stories (28 registered fact IDs). The workflow publishes one queued story per hourly run and then stops when the queue is exhausted. It will not recycle those seven stories. Add genuinely new, fact-checked stories with unique fact IDs to keep the schedule supplied. An hourly cadence could mean up to 24 feed carousels a day; this is aggressive and may be treated as repetitive/high-frequency activity by Instagram, so monitor account status and engagement. Instagram's Community Guidelines prohibit repetitive content and very high-frequency activity.
 
 ## Files
 
