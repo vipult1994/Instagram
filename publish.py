@@ -70,7 +70,7 @@ published_image_titles = set(state.get("published_image_titles", []))
 
 
 def normalized_text(value):
-    return re.sub(r"\\s+", " ", re.sub(r"[^a-z0-9]+", " ", str(value or "").lower())).strip()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", str(value or "").lower())).strip()
 
 
 def story_content_fingerprint(item):
