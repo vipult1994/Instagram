@@ -1,3 +1,60 @@
 {
-  "published_ids": []
+  "published_ids": [
+    "persephone-seasons"
+  ],
+  "published_fact_ids": [
+    "persephone-myth-demeter-withholds-harvest",
+    "persephone-pomegranate-underworld-stay-versions",
+    "persephone-eleusinian-mysteries-ritual-connection",
+    "persephone-homeric-hymn-seasonal-cycle"
+  ],
+  "published_content_hashes": [
+    "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2"
+  ],
+  "published_image_titles": [
+    "Bartholomeus Spranger - The Rape of Persephone.jpg",
+    "Demeter - Greek goddess of the harvest.jpg",
+    "Statue of Persephone at Eleusis, Roman period.jpg",
+    "Demeter Greek Goddess of Harvest and Agriculture.jpg",
+    "Persephone of Eleusis statue 01.jpg",
+    "Persephone of Eleusis statue 02.jpg"
+  ],
+  "last_published": {
+    "date": "2026-12-02",
+    "time": "2022",
+    "published_at": "2026-12-02T20:22:19.481240+00:00",
+    "story_id": "persephone-seasons",
+    "title": "Why the Greeks Told the Story of Persephone",
+    "caption": "The Greek myth of Persephone is more than an explanation for changing seasons. It is a story about grief, reunion, and the rhythms of life and loss. The best-known ancient literary source is the Homeric Hymn to Demeter, though traditions and details differ.\n\nWhich part of this myth stays with you most? Save this story for your next mythology deep dive.",
+    "hashtags": [
+      "#GreekMythology",
+      "#Persephone",
+      "#AncientGreece",
+      "#Mythology",
+      "#LiveLightLegends"
+    ],
+    "source_note": "Homeric Hymn to Demeter; compare later ancient and modern retellings. Mythological narrative, not a historical event.",
+    "media_folder": "media/2026-12-02/2022-46962440444-persephone-seasons",
+    "instagram_media_id": "17914793949562963"
+  },
+  "published_history": [
+    {
+      "date": "2026-12-02",
+      "time": "2022",
+      "published_at": "2026-12-02T20:22:19.481240+00:00",
+      "story_id": "persephone-seasons",
+      "title": "Why the Greeks Told the Story of Persephone",
+      "caption": "The Greek myth of Persephone is more than an explanation for changing seasons. It is a story about grief, reunion, and the rhythms of life and loss. The best-known ancient literary source is the Homeric Hymn to Demeter, though traditions and details differ.\n\nWhich part of this myth stays with you most? Save this story for your next mythology deep dive.",
+      "hashtags": [
+        "#GreekMythology",
+        "#Persephone",
+        "#AncientGreece",
+        "#Mythology",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Homeric Hymn to Demeter; compare later ancient and modern retellings. Mythological narrative, not a historical event.",
+      "media_folder": "media/2026-12-02/2022-46962440444-persephone-seasons",
+      "instagram_media_id": "17914793949562963"
+    }
+  ]
 }
