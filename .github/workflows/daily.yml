@@ -5,6 +5,12 @@ on:
     - cron: "0 20 * * *"
       timezone: "Europe/Dublin"
   workflow_dispatch:
+    inputs:
+      publish_now:
+        description: "Publish to Instagram now? Leave false for a safe dry run."
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,4 +44,5 @@ jobs:
           INSTAGRAM_USERNAME: lamplightlegendstv
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           META_API_VERSION: v27.0
+          PUBLISH_ENABLED: ${{ github.event_name == 'schedule' || inputs.publish_now }}
         run: python publish.py
