@@ -8,7 +8,7 @@ on:
       - "content.json"
       - "README.md"
   schedule:
-    - cron: "0 20 * * *"
+    - cron: "0 * * * *"
       timezone: "Europe/Dublin"
   workflow_dispatch:
     inputs:
