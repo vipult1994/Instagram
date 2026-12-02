@@ -1,6 +1,6 @@
 # Live Light Legends — GitHub cloud autopublisher
 
-A cloud-only GitHub Actions workflow for publishing one six-slide Instagram carousel daily to **@lamplightlegendstv** at 20:00 Europe/Dublin. It uses Meta's newer Instagram API with Unified Login and a System-user access token (SUAT). It does not require your Mac to be on.
+A cloud-only GitHub Actions workflow configured to run hourly in **Europe/Dublin** for **@lamplightlegendstv**. It uses Meta's newer Instagram API with Unified Login and a System-user access token (SUAT). It does not require your Mac to be on.
 
 ## What this version does
 
@@ -28,11 +28,13 @@ Never put tokens in files, commits, issues, or chat messages. The repository is 
 1. Confirm the Instagram account is Creator or Business.
 2. Create/configure a Meta developer app with **Manage messaging & content on Instagram → API setup with Unified Login**. Create a configuration using a system-user access token, Never expiration, the Instagram asset, and `instagram_basic` + `instagram_content_publish`. Add `@lamplightlegendstv` as an Instagram Tester and accept the invitation, then generate the SUAT.
 3. Add the `INSTAGRAM_ACCESS_TOKEN` Actions secret above.
-4. A safe preview is also generated automatically when `publish.py`, `content.json` or this README changes. You can inspect it in the repository's `media/YYYY-MM-DD/` folder. Alternatively, open **Actions → Live Light Legends daily carousel → Run workflow**. Leave **Publish to Instagram now?** set to false for the first run. This validates the SUAT, confirms the account ID and username, renders the six slides, and commits the images without publishing.
+4. A safe preview is also generated automatically when `publish.py`, `content.json` or this README changes. You can inspect it in the repository's `media/YYYY-MM-DD/` folder. Alternatively, open **Actions → Live Light Legends daily carousel → Run workflow**. Leave **Publish to Instagram now?** set to false for a safe dry run. This validates the SUAT, confirms the account ID and username, renders the six slides, and commits the images without publishing.
 5. Review the generated images in the `media/` folder in the repository. When ready for a real public post, run the workflow again and set **Publish to Instagram now?** to true.
-6. Scheduled runs publish automatically at the configured daily time.
+6. Scheduled triggers are configured for the start of every hour in Europe/Dublin. GitHub scheduled runs are best-effort and may be delayed; they are not guaranteed to publish at the exact minute. The timezone setting follows Irish daylight-saving changes.
 
-The scheduled workflow is initially gated OFF for safety. After the first dry run and one successful manually approved post, add the repository variable `PUBLISH_DAILY` with value `true` under **Settings → Secrets and variables → Actions → Variables** to enable daily 20:00 Europe/Dublin publishing. GitHub scheduled runs are best-effort and may be delayed; they are not guaranteed to publish at the exact minute. The timezone setting follows Irish daylight-saving changes.
+**Publishing safety:** Scheduled runs are initially gated OFF. The repository variable `PUBLISH_DAILY` must be set to `true` under **Settings → Secrets and variables → Actions → Variables** before scheduled runs can publish. Leave it unset/false to keep hourly scheduled runs from publishing.
+
+**Important queue limit:** The starter library currently contains seven unique stories. The script deliberately refuses to repeat a story and stops when the queue is exhausted. An hourly live schedule would require 24 fresh stories for each full day (144 slides daily); do not enable `PUBLISH_DAILY` for hourly posting until the editorial queue has been expanded and reviewed. The workflow setting has been changed to hourly, but scheduled publishing remains disabled.
 
 ## Files
 
@@ -43,7 +45,7 @@ The scheduled workflow is initially gated OFF for safety. After the first dry ru
 
 ## Editorial queue
 
-Add new entries to `content.json` before the queue is exhausted. Each story must have a unique `id`, `theme`, `title`, exactly six `[heading, body]` slide pairs, `caption`, `hashtags` array, and `source_note`. Fact-check historical claims and quotations. The workflow deliberately stops instead of recycling a post.
+Add new entries to `content.json` before the queue is exhausted. Each story must have a unique `id`, `theme`, `title`, exactly six [heading, body] slide pairs, `caption`, `hashtags` array, and `source_note`. Fact-check historical claims and quotations. The workflow deliberately stops instead of recycling a post.
 
 ## Operational notes
 
