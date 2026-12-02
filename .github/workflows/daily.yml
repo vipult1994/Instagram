@@ -13,7 +13,7 @@ on:
       - "preview_video.py"
       - ".github/workflows/daily.yml"
   schedule:
-    - cron: "30 * * * *"
+    - cron: "42 * * * *"
       timezone: "Europe/Dublin"
   workflow_dispatch:
     inputs:
