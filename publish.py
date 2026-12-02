@@ -1,3 +1,4 @@
+import hashlib
 import html
 import json
 import os
@@ -20,7 +21,9 @@ IG_ID = os.getenv("INSTAGRAM_USER_ID", "17841467245768712").strip()
 TOKEN = os.environ["INSTAGRAM_ACCESS_TOKEN"]
 EXPECTED_USERNAME = os.getenv("INSTAGRAM_USERNAME", "lamplightlegendstv").lstrip("@").lower()
 TZ = ZoneInfo("Europe/Dublin")
-today = datetime.now(TZ).date().isoformat()
+run_at = datetime.now(TZ)
+today = run_at.date().isoformat()
+run_stamp = run_at.strftime("%H%M")
 GRAPH = f"https://graph.facebook.com/{VERSION}"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {
@@ -60,16 +63,96 @@ print(f"Verified Instagram account @{actual_username} (asset ID {actual_user_id}
 state_path = ROOT / "state.json"
 state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"published_ids": []}
 items = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
-used = set(state.get("published_ids", []))
-available = [item for item in items if item["id"] not in used]
+used_story_ids = set(state.get("published_ids", []))
+published_fact_ids = set(state.get("published_fact_ids", []))
+published_content_hashes = set(state.get("published_content_hashes", []))
+published_image_titles = set(state.get("published_image_titles", []))
+
+
+def normalized_text(value):
+    return re.sub(r"\\s+", " ", re.sub(r"[^a-z0-9]+", " ", str(value or "").lower())).strip()
+
+
+def story_content_fingerprint(item):
+    payload = {
+        "title": normalized_text(item.get("title", "")),
+        "slides": [
+            [normalized_text(pair[0]), normalized_text(pair[1])]
+            for pair in item.get("slides", [])
+        ],
+        "caption": normalized_text(item.get("caption", "")),
+    }
+    encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+# Editorial fact IDs are unique claim labels. A previously published ID blocks a
+# later story from reusing that claim. Exact text fingerprints and story IDs are
+# also persisted as independent duplicate guards.
+seen_story_ids = set()
+seen_titles = {}
+seen_fingerprints = {}
+seen_fact_ids = {}
+for item in items:
+    story_id = item.get("id")
+    if not story_id or story_id in seen_story_ids:
+        raise ValueError(f"Editorial queue contains a missing or duplicate story ID: {story_id!r}")
+    seen_story_ids.add(story_id)
+    if len(item.get("slides", [])) != 6:
+        raise ValueError(f"Story {story_id} must contain exactly six slides.")
+    title_key = normalized_text(item.get("title", ""))
+    if not title_key:
+        raise ValueError(f"Story {story_id} has no title.")
+    if title_key in seen_titles:
+        raise ValueError(f"Duplicate story title in editorial queue: {item.get('title')!r}")
+    seen_titles[title_key] = story_id
+    fingerprint = story_content_fingerprint(item)
+    if fingerprint in seen_fingerprints:
+        raise ValueError(f"Duplicate carousel text in editorial queue: {story_id}")
+    seen_fingerprints[fingerprint] = story_id
+
+    fact_ids = item.get("fact_ids", [])
+    if not isinstance(fact_ids, list) or not fact_ids:
+        raise ValueError(f"Story {story_id} must declare unique fact_ids before it can be published.")
+    if any(not isinstance(fact_id, str) or not fact_id.strip() for fact_id in fact_ids):
+        raise ValueError(f"Story {story_id} has an invalid fact_id.")
+    if len(fact_ids) != len(set(fact_ids)):
+        raise ValueError(f"Story {story_id} repeats a fact_id internally.")
+    for fact_id in fact_ids:
+        if fact_id in seen_fact_ids:
+            raise ValueError(
+                f"Fact ID {fact_id!r} is assigned to both {seen_fact_ids[fact_id]} and {story_id}. "
+                "Refusing to publish overlapping editorial claims."
+            )
+        seen_fact_ids[fact_id] = story_id
+
+available = []
+for item in items:
+    if item["id"] in used_story_ids:
+        continue
+    repeated_facts = sorted(set(item["fact_ids"]) & published_fact_ids)
+    fingerprint = story_content_fingerprint(item)
+    if repeated_facts:
+        print(f"Skipping {item['id']}: previously published fact IDs: {', '.join(repeated_facts)}")
+        continue
+    if fingerprint in published_content_hashes:
+        print(f"Skipping {item['id']}: exact carousel text already published.")
+        continue
+    available.append(item)
+
 if not available:
-    raise SystemExit("Content library exhausted. Add more reviewed stories to content.json; refusing to repeat a post.")
+    raise SystemExit(
+        "No unused stories remain. All queued stories were published or overlap previously published "
+        "fact IDs/content. Add new, fact-checked stories with genuinely new fact_ids; refusing to repeat."
+    )
+
 story = available[0]
-if len(story.get("slides", [])) != 6:
-    raise ValueError(f"Story {story.get('id')} must contain exactly six slides.")
+story_fingerprint = story_content_fingerprint(story)
+story_slug = re.sub(r"[^a-z0-9-]+", "-", story["id"].lower()).strip("-")
+media_folder = f"media/{today}/{run_stamp}-{story_slug}"
 
 W, H = 1080, 1350
-outdir = ROOT / "media" / today
+outdir = ROOT / media_folder
 outdir.mkdir(parents=True, exist_ok=True)
 font_regular = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 font_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -338,7 +421,7 @@ def render_slide(index, story, slide, artwork, credit):
 image_queries = story.get("image_queries", [])
 artworks = []
 credits = []
-used_titles = set()
+used_titles = set(published_image_titles)
 for index, slide in enumerate(story["slides"], 1):
     query = image_queries[index - 1] if len(image_queries) >= index else f"{story['title']} {slide[0]}"
     candidates = (
@@ -377,7 +460,7 @@ for index, slide in enumerate(story["slides"], 1):
     image = render_slide(index, story, slide, artworks[index - 1], artworks[index - 1])
     image_path = outdir / f"slide-{index}.jpg"
     image.save(image_path, "JPEG", quality=94, optimize=True)
-    image_urls.append(f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/media/{today}/slide-{index}.jpg")
+    image_urls.append(f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{media_folder}/slide-{index}.jpg")
 
 credits_path = outdir / "credits.json"
 credits_path.write_text(json.dumps(credits, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -388,7 +471,7 @@ subprocess.run(
     [
         "git", "-c", "user.name=github-actions[bot]",
         "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "-m", f"Add illustrated carousel media for {today}",
+        "commit", "-m", f"Add carousel media for {today} {run_stamp} ({story['id']})",
     ],
     cwd=ROOT,
     check=False,
@@ -465,8 +548,21 @@ else:
 published = api_post(f"{IG_ID}/media_publish", {"creation_id": creation_id})
 
 state.setdefault("published_ids", []).append(story["id"])
+state.setdefault("published_fact_ids", [])
+state["published_fact_ids"].extend(
+    fact_id for fact_id in story["fact_ids"] if fact_id not in set(state["published_fact_ids"])
+)
+state.setdefault("published_content_hashes", [])
+if story_fingerprint not in state["published_content_hashes"]:
+    state["published_content_hashes"].append(story_fingerprint)
+state.setdefault("published_image_titles", [])
+state["published_image_titles"].extend(
+    art["title"] for art in artworks if art["title"] not in set(state["published_image_titles"])
+)
 state["last_published"] = {
     "date": today,
+    "time": run_stamp,
+    "published_at": run_at.isoformat(),
     "story_id": story["id"],
     "instagram_media_id": published.get("id"),
 }
@@ -476,7 +572,7 @@ subprocess.run(
     [
         "git", "-c", "user.name=github-actions[bot]",
         "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "-m", f"Record Instagram publication {today}",
+        "commit", "-m", f"Record Instagram publication {today} {run_stamp} ({story['id']})",
     ],
     cwd=ROOT,
     check=False,
