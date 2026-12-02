@@ -150,7 +150,8 @@ if not available:
 story = available[0]
 story_fingerprint = story_content_fingerprint(story)
 story_slug = re.sub(r"[^a-z0-9-]+", "-", story["id"].lower()).strip("-")
-media_folder = f"media/{today}/{run_stamp}-{story_slug}"
+run_id = os.getenv("GITHUB_RUN_ID", "manual")
+media_folder = f"media/{today}/{run_stamp}-{run_id}-{story_slug}"
 
 W, H = 1080, 1350
 outdir = ROOT / media_folder
