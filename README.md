@@ -13,8 +13,9 @@ A cloud-only GitHub Actions workflow configured to publish one Instagram carouse
 - Publishes via Meta's Instagram API with Unified Login (`graph.facebook.com` and the `instagram_basic` / `instagram_content_publish` permissions).
 - Records published story IDs, unique fact IDs, exact carousel-text fingerprints, and used Commons artwork titles. It refuses to repeat a story, re-use a registered fact ID, re-publish identical carousel text, or re-use an already published Commons artwork.
 - Stores each run's Instagram media under a unique date/time/story folder so hourly posts do not overwrite previous post files.
-- Converts each successfully published carousel into a silent 30-second vertical MP4 Short (six 5-second scenes, gentle zoom, blurred vertical background, existing text and credits).
-- Uploads the oldest pending Short to the exact YouTube channel ID after verifying the Google-authorised channel. YouTube upload is skipped until OAuth credentials are added as GitHub Actions secrets; Instagram publishing continues independently.
+- Builds a narrated vertical YouTube Short preview from reviewed story scripts using a neural English voice, original synthesized atmospheric music, transition sound effects, animated camera movement, chapter captions and crossfades.
+- Saves the MP4 preview and narration notes as a downloadable GitHub Actions artifact. The preview is never uploaded automatically.
+- YouTube publishing is explicitly locked behind a separate approval flag, independent of Instagram publishing. It remains disabled until the user reviews and approves the finished video.
 
 ## Configure secrets before publishing
 
