@@ -482,11 +482,23 @@ def git_commit_and_push(paths, message):
         if "nothing to commit" not in details:
             raise RuntimeError("Git commit failed: " + (commit.stdout + commit.stderr)[-1500:])
         return
-    push = subprocess.run(["git", "push"], cwd=ROOT, capture_output=True, text=True)
-    if push.returncode != 0:
-        print("Git push raced with another repository update; rebasing and retrying.")
-        subprocess.run(["git", "pull", "--rebase", "origin", BRANCH], cwd=ROOT, check=True)
-        subprocess.run(["git", "push"], cwd=ROOT, check=True)
+    for attempt in range(1, 4):
+        push = subprocess.run(["git", "push"], cwd=ROOT, capture_output=True, text=True)
+        if push.returncode == 0:
+            return
+        print(f"Git push attempt {attempt} did not complete; fetching latest {BRANCH} and rebasing.")
+        fetch = subprocess.run(
+            ["git", "fetch", "origin", BRANCH], cwd=ROOT, capture_output=True, text=True
+        )
+        if fetch.returncode != 0:
+            raise RuntimeError("Git fetch failed: " + (fetch.stdout + fetch.stderr)[-1500:])
+        rebase = subprocess.run(
+            ["git", "rebase", f"origin/{BRANCH}"], cwd=ROOT, capture_output=True, text=True
+        )
+        if rebase.returncode != 0:
+            subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, check=False)
+            raise RuntimeError("Git rebase failed: " + (rebase.stdout + rebase.stderr)[-2000:])
+    raise RuntimeError("Git push failed after three fetch/rebase retries.")
 
 
 # Commit generated images and their source credits before using the public image URLs.
