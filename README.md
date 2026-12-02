@@ -5,9 +5,10 @@ A cloud-only GitHub Actions workflow for publishing one six-slide Instagram caro
 ## What this version does
 
 - Uses a reviewed editorial queue in `content.json` (seven starter stories included); it does not call a paid AI service.
-- Finds topic-matched historical paintings, artefacts and photographs on Wikimedia Commons, filtering for public-domain or permissive Creative Commons licences.
-- Designs six 1080×1350 slides with full-bleed imagery, cinematic overlays, large story hooks, short copy, progress indicators and visible artwork credits.
-- Adds creator, licence and source links to the Instagram caption for reusable artwork.
+- Uses six distinct, topic-matched historical paintings, artefacts and photographs from Wikimedia Commons for each carousel.
+- Designs six 1080×1350 slides with edge-to-edge artwork, cinematic gradients, varied layouts, bold hooks, short copy and progress indicators.
+- Adds visible creator/licence credits on each slide and full source links in the caption.
+- Refuses to publish if it cannot find six verified usable images; it no longer substitutes abstract shapes or text-only cards.
 - Commits rendered media into this public repository so Meta can fetch the image URLs.
 - Publishes via Meta's Instagram API with Unified Login (`graph.facebook.com` and the `instagram_basic` / `instagram_content_publish` permissions).
 - Records published story IDs to avoid repeats and stops safely when the queue is exhausted.
@@ -27,7 +28,7 @@ Never put tokens in files, commits, issues, or chat messages. The repository is 
 1. Confirm the Instagram account is Creator or Business.
 2. Create/configure a Meta developer app with **Manage messaging & content on Instagram → API setup with Unified Login**. Create a configuration using a system-user access token, Never expiration, the Instagram asset, and `instagram_basic` + `instagram_content_publish`. Add `@lamplightlegendstv` as an Instagram Tester and accept the invitation, then generate the SUAT.
 3. Add the `INSTAGRAM_ACCESS_TOKEN` Actions secret above.
-4. Open **Actions → Live Light Legends daily carousel → Run workflow**. Leave **Publish to Instagram now?** set to false for the first run. This validates the SUAT, confirms the account ID and username, renders the six slides, and commits the images without publishing.
+4. A safe preview is also generated automatically when `publish.py`, `content.json` or this README changes. You can inspect it in the repository's `media/YYYY-MM-DD/` folder. Alternatively, open **Actions → Live Light Legends daily carousel → Run workflow**. Leave **Publish to Instagram now?** set to false for the first run. This validates the SUAT, confirms the account ID and username, renders the six slides, and commits the images without publishing.
 5. Review the generated images in the `media/` folder in the repository. When ready for a real public post, run the workflow again and set **Publish to Instagram now?** to true.
 6. Scheduled runs publish automatically at the configured daily time.
 
@@ -49,7 +50,7 @@ Add new entries to `content.json` before the queue is exhausted. Each story must
 - Instagram's API supports professional accounts (Creator/Business), not personal accounts.
 - The selected Unified Login configuration specifies a non-expiring system-user access token. Meta can still revoke access or change app/asset permissions; if API calls stop working, generate a replacement SUAT and update the repository secret.
 - The API version is set to `v27.0` and should be reviewed when Meta releases newer versions.
-- Wikimedia Commons images are selected only when their metadata reports Public Domain, CC0, CC BY or CC BY-SA with no NonCommercial or NoDerivatives restriction. Attribution is printed on the slide and included with source links in the caption.
+- Wikimedia Commons images are selected only when their metadata reports Public Domain, CC0, CC BY or CC BY-SA with no NonCommercial or NoDerivatives restriction. Attribution is printed on the slide and included with source links in the caption. The initial Persephone carousel uses six specifically identified Commons files with documented reuse status.
 - Public GitHub repository code/media are visible. Never commit secrets.
 - GitHub Actions schedules can be disabled for public repos after 60 days without repository activity; check the Actions tab periodically.
 
