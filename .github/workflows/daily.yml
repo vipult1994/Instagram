@@ -40,6 +40,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Check Python syntax
+        run: python -m py_compile publish.py
+
       - name: Generate and publish carousel
         env:
           INSTAGRAM_USERNAME: lamplightlegendstv
