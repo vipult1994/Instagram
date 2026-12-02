@@ -5,7 +5,9 @@ A cloud-only GitHub Actions workflow for publishing one six-slide Instagram caro
 ## What this version does
 
 - Uses a reviewed editorial queue in `content.json` (seven starter stories included); it does not call a paid AI service.
-- Renders six 1080×1350 JPEG carousel slides using Python/Pillow.
+- Finds topic-matched historical paintings, artefacts and photographs on Wikimedia Commons, filtering for public-domain or permissive Creative Commons licences.
+- Designs six 1080×1350 slides with full-bleed imagery, cinematic overlays, large story hooks, short copy, progress indicators and visible artwork credits.
+- Adds creator, licence and source links to the Instagram caption for reusable artwork.
 - Commits rendered media into this public repository so Meta can fetch the image URLs.
 - Publishes via Meta's Instagram API with Unified Login (`graph.facebook.com` and the `instagram_basic` / `instagram_content_publish` permissions).
 - Records published story IDs to avoid repeats and stops safely when the queue is exhausted.
@@ -46,7 +48,8 @@ Add new entries to `content.json` before the queue is exhausted. Each story must
 
 - Instagram's API supports professional accounts (Creator/Business), not personal accounts.
 - The selected Unified Login configuration specifies a non-expiring system-user access token. Meta can still revoke access or change app/asset permissions; if API calls stop working, generate a replacement SUAT and update the repository secret.
-- The API version is set to `v27.0` (the latest Graph API version currently listed by Meta) and should be reviewed when Meta releases newer versions.
+- The API version is set to `v27.0` and should be reviewed when Meta releases newer versions.
+- Wikimedia Commons images are selected only when their metadata reports Public Domain, CC0, CC BY or CC BY-SA with no NonCommercial or NoDerivatives restriction. Attribution is printed on the slide and included with source links in the caption.
 - Public GitHub repository code/media are visible. Never commit secrets.
 - GitHub Actions schedules can be disabled for public repos after 60 days without repository activity; check the Actions tab periodically.
 
