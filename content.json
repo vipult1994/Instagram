@@ -45,6 +45,12 @@
       "File:Demeter Greek Goddess of Harvest and Agriculture.jpg",
       "File:Persephone of Eleusis statue 01.jpg",
       "File:Persephone of Eleusis statue 02.jpg"
+    ],
+    "fact_ids": [
+      "persephone-myth-demeter-withholds-harvest",
+      "persephone-pomegranate-underworld-stay-versions",
+      "persephone-eleusinian-mysteries-ritual-connection",
+      "persephone-homeric-hymn-seasonal-cycle"
     ]
   },
   {
@@ -93,6 +99,12 @@
       "Krishna Mahabharata",
       "Mahabharata manuscript",
       "Kurukshetra battle"
+    ],
+    "fact_ids": [
+      "gita-arjuna-sees-kin-before-battle",
+      "gita-krishna-as-arjunas-charioteer",
+      "gita-action-without-attachment-karma-yoga",
+      "gita-paths-action-knowledge-devotion"
     ]
   },
   {
@@ -141,6 +153,12 @@
       "Hellenistic scholar",
       "Ancient scrolls",
       "Papyrus manuscript"
+    ],
+    "fact_ids": [
+      "alexandria-ptolemaic-institute-knowledge-project",
+      "alexandria-collection-size-ancient-testimony-uncertain",
+      "alexandria-hellenistic-scholarship-research-fields",
+      "alexandria-library-decline-multiple-events"
     ]
   },
   {
@@ -189,6 +207,12 @@
       "Indus script",
       "Indus pottery",
       "Great Bath"
+    ],
+    "fact_ids": [
+      "indus-inscriptions-undeciphered-status",
+      "indus-harappa-mohenjo-daro-urban-infrastructure",
+      "indus-seal-signs-purpose-language-debate",
+      "indus-decipherment-no-consensus"
     ]
   },
   {
@@ -237,6 +261,12 @@
       "Greek philosopher bust",
       "Roman ruins",
       "Enchiridion manuscript"
+    ],
+    "fact_ids": [
+      "epictetus-enchiridion-control-dichotomy",
+      "stoic-practice-judgement-and-choice",
+      "stoicism-not-emotional-numbness",
+      "stoicism-agency-not-passive-injustice"
     ]
   },
   {
@@ -285,6 +315,12 @@
       "Vitruvius",
       "Pozzolana",
       "Roman architecture"
+    ],
+    "fact_ids": [
+      "roman-concrete-pozzolana-volcanic-ash-lime",
+      "roman-marine-concrete-seawater-mineral-reactions",
+      "roman-concrete-mixes-vary-by-place-and-use",
+      "roman-techniques-modern-materials-research"
     ]
   },
   {
@@ -333,6 +369,12 @@
       "Matsya Manu",
       "Mesopotamian cuneiform",
       "Cuneiform tablet"
+    ],
+    "fact_ids": [
+      "gilgamesh-tablet-eleven-utnapishtim-flood",
+      "shatapatha-brahmana-manu-fish-flood",
+      "flood-motif-similarity-not-proof-of-borrowing",
+      "mesopotamian-flood-stories-environmental-context"
     ]
   }
 ]
