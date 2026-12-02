@@ -49,6 +49,7 @@ if actual_username != EXPECTED_USERNAME:
         f"Wrong Instagram account authorised: @{actual_username}. "
         f"This workflow is locked to @{EXPECTED_USERNAME}; no post was created."
     )
+print(f"Verified Instagram account @{actual_username} (asset ID {actual_user_id}) using Unified Login.")
 
 state_path = ROOT / "state.json"
 state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"published_ids": []}
