@@ -110,8 +110,9 @@ def allowed_license(name):
     )
 
 
-def commons_artwork(query):
+def commons_artwork(query, excluded_titles=None):
     """Find a large Wikimedia Commons image with a reusable PD/CC BY/CC BY-SA licence."""
+    excluded_titles = excluded_titles or set()
     try:
         search = SESSION.get(
             COMMONS_API,
@@ -140,6 +141,8 @@ def commons_artwork(query):
         by_title = {page.get("title"): page for page in pages.values()}
 
         for title in titles:
+            if title in excluded_titles:
+                continue
             page = by_title.get(title, {})
             info_list = page.get("imageinfo", [])
             if not info_list:
@@ -157,7 +160,7 @@ def commons_artwork(query):
                 continue
             image_response = SESSION.get(image_url, timeout=45)
             image_response.raise_for_status()
-            image = Image.open(__import__("io").BytesIO(image_response.content)).convert("RGB")
+            image = ImageOps.exif_transpose(Image.open(__import__("io").BytesIO(image_response.content))).convert("RGB")
             artist = clean_meta(meta.get("Artist")) or clean_meta(meta.get("Credit")) or "Author not stated"
             page_url = info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/" + quote(title.replace(" ", "_")))
             return {
@@ -211,8 +214,8 @@ def wrap_lines(draw, text, font, max_width):
     return lines
 
 
-def fit_heading(draw, heading, max_width, max_lines=3):
-    for size in (76, 70, 64, 58, 52, 48):
+def fit_heading(draw, heading, max_width, max_lines=2):
+    for size in (68, 64, 60, 56, 52, 48, 44):
         fnt = get_font(size, bold=True, serif=True)
         lines = wrap_lines(draw, heading, fnt, max_width)
         if len(lines) <= max_lines and all(draw.textbbox((0, 0), line, font=fnt)[2] <= max_width for line in lines):
@@ -253,21 +256,24 @@ def render_slide(index, story, slide, artwork, credit):
     draw.rounded_rectangle((86, 694, 282, 738), radius=18, fill=(177, 108, 48, 225))
     draw.text((184, 716), LABELS[index - 1], font=get_font(18, bold=True), fill=(255, 247, 226), anchor="mm")
 
-    heading_font, heading_lines = fit_heading(draw, heading.upper(), 880, max_lines=3)
+    heading_font, heading_lines = fit_heading(draw, heading.upper(), 880, max_lines=2)
     y = 775
     for line in heading_lines:
         draw.text((88, y), line, font=heading_font, fill=INK, stroke_width=1, stroke_fill=(0, 0, 0, 80))
         y += int(heading_font.size * 1.20)
 
     y += 14
-    body_font = get_font(34, bold=False)
+    body_font = get_font(32, bold=False)
     body_lines = wrap_lines(draw, body, body_font, 875)
-    while len(body_lines) > 5 and body_font.size > 27:
+    while len(body_lines) > 4 and body_font.size > 25:
         body_font = get_font(body_font.size - 2)
         body_lines = wrap_lines(draw, body, body_font, 875)
-    for line in body_lines[:5]:
+    if len(body_lines) > 4:
+        body_lines = body_lines[:4]
+        body_lines[-1] = body_lines[-1].rstrip(" .") + "…"
+    for line in body_lines:
         draw.text((90, y), line, font=body_font, fill=(239, 234, 224, 245))
-        y += int(body_font.size * 1.38)
+        y += int(body_font.size * 1.34)
 
     # A thin progress bar gives the carousel a coherent sequence.
     bar_y = 1165
@@ -287,10 +293,21 @@ def render_slide(index, story, slide, artwork, credit):
 image_queries = story.get("image_queries", [])
 artworks = []
 credits = []
+used_titles = set()
 for index, slide in enumerate(story["slides"], 1):
     query = image_queries[index - 1] if len(image_queries) >= index else f"{story['title']} {slide[0]}"
-    art = commons_artwork(query)
+    candidates = [
+        query,
+        f"{story['theme']} ancient art artefact museum",
+        f"{story['title']} historical painting sculpture",
+    ]
+    art = None
+    for candidate in candidates:
+        art = commons_artwork(candidate, excluded_titles=used_titles)
+        if art:
+            break
     if art:
+        used_titles.add(art["title"])
         print(f"Slide {index}: selected Commons artwork {art['title']} ({art['license']})")
     else:
         print(f"Slide {index}: using original illustrated fallback; no suitable open image found for {query!r}")
@@ -350,13 +367,16 @@ for image_url in image_urls:
     child_ids.append(child["id"])
 
 caption = story["caption"] + "\n\n" + " ".join(story["hashtags"])
+source_note = story.get("source_note", "")
+if source_note:
+    caption += "\n\nHistorical source note: " + source_note
 credit_lines = [
-    f"S{c['slide']}: {c['artist']} — {c['title']} ({c['license']}) {c['source']}"
+    f"S{c['slide']}: {c['artist'][:45]} — {c['title'][:55]} ({c['license'][:18]}) {c['source']}"
     for c in credits
 ]
 if credit_lines:
     credit_block = "\n\nArtwork credits (Wikimedia Commons):\n" + "\n".join(credit_lines)
-    caption = (caption + credit_block)[:2150]
+    caption = (caption + credit_block)[:2180]
 
 parent = api_post(
     f"{IG_ID}/media",
