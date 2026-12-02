@@ -26,8 +26,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: live-light-legends-publish
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'push' && 'live-light-legends-preview' || 'live-light-legends-publish' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   publish:
