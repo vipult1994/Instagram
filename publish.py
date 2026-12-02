@@ -13,13 +13,13 @@ ROOT = Path(__file__).resolve().parent
 REPO = os.environ["GITHUB_REPOSITORY"]
 BRANCH = os.getenv("GITHUB_REF_NAME", "main")
 VERSION = os.getenv("META_API_VERSION", "v27.0")
-IG_ID = os.environ["INSTAGRAM_USER_ID"]
+IG_ID = os.getenv("INSTAGRAM_USER_ID", "").strip()
 TOKEN = os.environ["INSTAGRAM_ACCESS_TOKEN"]
 TZ = ZoneInfo("Europe/Dublin")
 today = datetime.now(TZ).date().isoformat()
 
-if not IG_ID.strip() or not TOKEN.strip():
-    raise RuntimeError("Instagram account ID or access token is empty. Configure both GitHub Actions secrets.")
+if not TOKEN.strip():
+    raise RuntimeError("Instagram access token is empty. Configure the INSTAGRAM_ACCESS_TOKEN GitHub Actions secret.")
 
 EXPECTED_USERNAME = os.getenv("INSTAGRAM_USERNAME", "lamplightlegendstv").lstrip("@").lower()
 base = f"https://graph.instagram.com/{VERSION}"
@@ -45,11 +45,11 @@ if actual_username != EXPECTED_USERNAME:
         f"Wrong Instagram account authorised: @{actual_username}. "
         f"This workflow is locked to @{EXPECTED_USERNAME}; no post was created."
     )
-if actual_user_id != str(IG_ID):
+if IG_ID and actual_user_id != str(IG_ID):
     raise RuntimeError(
-        "INSTAGRAM_USER_ID does not match the authorised account's user_id. "
-        "Use the user_id returned by GET /me?fields=user_id,username."
+        "Optional INSTAGRAM_USER_ID does not match the authorised account's user_id."
     )
+IG_ID = actual_user_id
 
 state_path = ROOT / "state.json"
 state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"published_ids": []}
