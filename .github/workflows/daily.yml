@@ -11,10 +11,6 @@ on:
       - "youtube_upload.py"
       - "authorize_youtube.py"
       - ".github/workflows/daily.yml"
-      - "requirements.txt"
-      - "youtube_upload.py"
-      - "authorize_youtube.py"
-      - ".github/workflows/daily.yml"
   schedule:
     - cron: "0 * * * *"
       timezone: "Europe/Dublin"
