@@ -13,43 +13,42 @@ ROOT = Path(__file__).resolve().parent
 REPO = os.environ["GITHUB_REPOSITORY"]
 BRANCH = os.getenv("GITHUB_REF_NAME", "main")
 VERSION = os.getenv("META_API_VERSION", "v27.0")
-IG_ID = os.getenv("INSTAGRAM_USER_ID", "").strip()
+IG_ID = os.getenv("INSTAGRAM_USER_ID", "17841467245768712").strip()
 TOKEN = os.environ["INSTAGRAM_ACCESS_TOKEN"]
 TZ = ZoneInfo("Europe/Dublin")
 today = datetime.now(TZ).date().isoformat()
 
 if not TOKEN.strip():
     raise RuntimeError("Instagram access token is empty. Configure the INSTAGRAM_ACCESS_TOKEN GitHub Actions secret.")
+if not IG_ID:
+    raise RuntimeError("Instagram asset ID is not configured.")
 
 EXPECTED_USERNAME = os.getenv("INSTAGRAM_USERNAME", "lamplightlegendstv").lstrip("@").lower()
-base = f"https://graph.instagram.com/{VERSION}"
+base = f"https://graph.facebook.com/{VERSION}"
 
-# Validate the access token against the requested profile before creating any media.
+# Unified Login issues a System-user access token (SUAT). Verify the known
+# Instagram business asset directly before creating any media.
 profile_response = requests.get(
-    f"{base}/me",
-    params={"fields": "user_id,username", "access_token": TOKEN},
+    f"{base}/{IG_ID}",
+    params={"fields": "id,username", "access_token": TOKEN},
     timeout=30,
 )
 if not profile_response.ok:
     raise RuntimeError(
-        f"Could not validate Instagram account (HTTP {profile_response.status_code}). "
-        "Check the access token and instagram_business_basic permission."
+        f"Could not validate Instagram asset (HTTP {profile_response.status_code}): "
+        f"{profile_response.text[:800]}. Check the SUAT, instagram_basic and "
+        "instagram_content_publish permissions, and asset assignment."
     )
 profile = profile_response.json()
-actual_user_id = str(profile.get("user_id", ""))
+actual_user_id = str(profile.get("id", ""))
 actual_username = str(profile.get("username", "")).lstrip("@").lower()
-if not actual_user_id or not actual_username:
-    raise RuntimeError("Meta did not return user_id and username for the authorised Instagram account.")
+if actual_user_id != IG_ID:
+    raise RuntimeError("Meta returned an Instagram asset ID that does not match the configured account.")
 if actual_username != EXPECTED_USERNAME:
     raise RuntimeError(
         f"Wrong Instagram account authorised: @{actual_username}. "
         f"This workflow is locked to @{EXPECTED_USERNAME}; no post was created."
     )
-if IG_ID and actual_user_id != str(IG_ID):
-    raise RuntimeError(
-        "Optional INSTAGRAM_USER_ID does not match the authorised account's user_id."
-    )
-IG_ID = actual_user_id
 
 state_path = ROOT / "state.json"
 state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"published_ids": []}
