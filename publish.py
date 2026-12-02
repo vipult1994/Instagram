@@ -232,81 +232,122 @@ def fit_heading(draw, heading, max_width, max_lines=2):
 
 def render_slide(index, story, slide, artwork, credit):
     heading, body = slide[0], slide[1]
-    if artwork:
-        background = ImageOps.fit(artwork["image"], (W, H), method=Image.Resampling.LANCZOS, centering=(0.5, 0.42))
-        background = ImageEnhance.Contrast(background).enhance(1.12)
-        background = ImageEnhance.Color(background).enhance(0.90)
-    else:
-        background = draw_fallback_art(index, story["id"])
+    if not artwork:
+        raise RuntimeError(f"Slide {index} has no verified historical artwork. Refusing to publish a text-only/fallback slide.")
 
+    # Artwork occupies the complete canvas. Keep it visible and do not bury it
+    # beneath a large opaque text card.
+    focus = (0.5, 0.38 if index in (1, 3) else 0.48)
+    background = ImageOps.fit(
+        artwork["image"], (W, H),
+        method=Image.Resampling.LANCZOS,
+        centering=focus
+    )
+    background = ImageEnhance.Contrast(background).enhance(1.08)
+    background = ImageEnhance.Color(background).enhance(1.08)
     canvas = background.convert("RGBA")
+
+    # Restrained top/bottom gradients retain legibility while preserving the art.
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    shade_draw = ImageDraw.Draw(shade)
+    sd = ImageDraw.Draw(shade)
     for y in range(H):
-        if y < 320:
-            alpha = int(30 + 70 * y / 320)
-        else:
-            alpha = int(100 + 105 * ((y - 320) / (H - 320)) ** 1.15)
-        shade_draw.line((0, y, W, y), fill=(5, 10, 19, min(alpha, 210)))
+        top_alpha = int(95 * max(0, 1 - y / 330))
+        bottom_alpha = int(205 * max(0, (y - 650) / (H - 650)) ** 1.15)
+        alpha = min(222, top_alpha + bottom_alpha)
+        sd.line((0, y, W, y), fill=(3, 8, 15, alpha))
     canvas = Image.alpha_composite(canvas, shade)
     draw = ImageDraw.Draw(canvas, "RGBA")
 
-    # Brand strip and compact story metadata.
-    draw.rounded_rectangle((54, 54, 1026, 164), radius=28, fill=(4, 9, 17, 155), outline=(235, 190, 111, 130), width=2)
-    draw.text((86, 82), "LIVE LIGHT LEGENDS", font=get_font(27, bold=True), fill=ACCENT)
-    draw.text((86, 122), story.get("theme", "ANCIENT STORIES").upper(), font=get_font(18, bold=True), fill=(232, 224, 208, 235))
-    draw.text((984, 91), f"{index:02d}/06", font=get_font(28, bold=True), fill=INK, anchor="ra")
+    # Compact brand signature: image first, brand second.
+    draw.text((64, 58), "LIVE LIGHT LEGENDS", font=get_font(25, bold=True), fill=ACCENT,
+              stroke_width=1, stroke_fill=(0, 0, 0, 120))
+    draw.text((1010, 58), f"{index:02d} / 06", font=get_font(24, bold=True), fill=INK,
+              anchor="ra", stroke_width=1, stroke_fill=(0, 0, 0, 150))
+    draw.line((64, 105, 240, 105), fill=(*ACCENT, 230), width=4)
 
-    # Lower editorial panel lets the art do the stopping-power work.
-    draw.rounded_rectangle((54, 650, 1026, 1218), radius=38, fill=(5, 10, 19, 212), outline=(230, 178, 86, 175), width=2)
-    draw.rounded_rectangle((86, 694, 282, 738), radius=18, fill=(177, 108, 48, 225))
-    draw.text((184, 716), LABELS[index - 1], font=get_font(18, bold=True), fill=(255, 247, 226), anchor="mm")
+    # Six distinct compositions within one visual system.
+    if index == 1:
+        draw.rounded_rectangle((62, 770, 350, 818), radius=20, fill=(173, 105, 42, 225))
+        draw.text((206, 794), "THE ANCIENT MYTH", font=get_font(18, bold=True), fill=INK, anchor="mm")
+        title_y, body_y, title_width = 850, 1085, 940
+    elif index == 2:
+        draw.rounded_rectangle((62, 735, 292, 783), radius=20, fill=(173, 105, 42, 225))
+        draw.text((177, 759), "THE SEARCH", font=get_font(18, bold=True), fill=INK, anchor="mm")
+        title_y, body_y, title_width = 815, 1030, 900
+    elif index == 3:
+        # Oversized chapter number acts as a visual motif without hiding the artefact.
+        draw.text((1010, 560), "03", font=get_font(270, bold=True, serif=True),
+                  fill=(255, 255, 255, 65), anchor="ra",
+                  stroke_width=2, stroke_fill=(0, 0, 0, 40))
+        draw.rounded_rectangle((62, 765, 340, 813), radius=20, fill=(173, 105, 42, 225))
+        draw.text((201, 789), "THE TURNING POINT", font=get_font(17, bold=True), fill=INK, anchor="mm")
+        title_y, body_y, title_width = 850, 1075, 920
+    elif index == 4:
+        draw.rounded_rectangle((62, 720, 286, 768), radius=20, fill=(173, 105, 42, 225))
+        draw.text((174, 744), "THE EVIDENCE", font=get_font(18, bold=True), fill=INK, anchor="mm")
+        title_y, body_y, title_width = 805, 1025, 900
+    elif index == 5:
+        draw.rounded_rectangle((62, 730, 390, 778), radius=20, fill=(173, 105, 42, 225))
+        draw.text((226, 754), "WHY IT STILL MATTERS", font=get_font(17, bold=True), fill=INK, anchor="mm")
+        title_y, body_y, title_width = 820, 1050, 900
+    else:
+        draw.rounded_rectangle((62, 735, 282, 783), radius=20, fill=(173, 105, 42, 225))
+        draw.text((172, 759), "YOUR TURN", font=get_font(18, bold=True), fill=INK, anchor="mm")
+        title_y, body_y, title_width = 820, 1060, 900
 
-    heading_font, heading_lines = fit_heading(draw, heading.upper(), 880, max_lines=2)
-    y = 775
+    heading_font, heading_lines = fit_heading(draw, heading.upper(), title_width, max_lines=2)
+    y = title_y
     for line in heading_lines:
-        draw.text((88, y), line, font=heading_font, fill=INK, stroke_width=1, stroke_fill=(0, 0, 0, 80))
-        y += int(heading_font.size * 1.20)
+        draw.text((62, y), line, font=heading_font, fill=INK,
+                  stroke_width=2, stroke_fill=(0, 0, 0, 135))
+        y += int(heading_font.size * 1.18)
 
-    y += 14
-    body_font = get_font(32, bold=False)
-    body_lines = wrap_lines(draw, body, body_font, 875)
-    while len(body_lines) > 4 and body_font.size > 25:
+    body_font = get_font(30, bold=False)
+    body_lines = wrap_lines(draw, body, body_font, title_width)
+    while len(body_lines) > 3 and body_font.size > 24:
         body_font = get_font(body_font.size - 2)
-        body_lines = wrap_lines(draw, body, body_font, 875)
-    if len(body_lines) > 4:
-        body_lines = body_lines[:4]
+        body_lines = wrap_lines(draw, body, body_font, title_width)
+    if len(body_lines) > 3:
+        body_lines = body_lines[:3]
         body_lines[-1] = body_lines[-1].rstrip(" .") + "…"
+    y = max(body_y, y + 12)
     for line in body_lines:
-        draw.text((90, y), line, font=body_font, fill=(239, 234, 224, 245))
-        y += int(body_font.size * 1.34)
+        draw.text((64, y), line, font=body_font, fill=(250, 246, 237, 250),
+                  stroke_width=1, stroke_fill=(0, 0, 0, 135))
+        y += int(body_font.size * 1.32)
 
-    # A thin progress bar gives the carousel a coherent sequence.
-    bar_y = 1165
-    draw.rounded_rectangle((88, bar_y, 992, bar_y + 7), radius=4, fill=(255, 255, 255, 72))
-    draw.rounded_rectangle((88, bar_y, 88 + int(904 * index / 6), bar_y + 7), radius=4, fill=(*ACCENT, 255))
+    # Gold progress marks, not a boxed card.
+    for i in range(6):
+        x1 = 64 + i * 31
+        color = (*ACCENT, 255) if i < index else (255, 255, 255, 95)
+        draw.rounded_rectangle((x1, 1260, x1 + 23, 1267), radius=4, fill=color)
 
-    credit_text = f"IMAGE: {credit['artist']} • {credit['license']}" if credit else "ORIGINAL GRAPHIC • LIVE LIGHT LEGENDS"
-    credit_font = get_font(15, bold=True)
-    while draw.textbbox((0, 0), credit_text, font=credit_font)[2] > 900 and credit_font.size > 11:
+    # Attribution is repeated in the caption and subtly visible on-slide.
+    credit_text = f"{credit['artist']} • {credit['license']}"
+    credit_font = get_font(14, bold=True)
+    while draw.textbbox((0, 0), credit_text, font=credit_font)[2] > 820 and credit_font.size > 10:
         credit_font = get_font(credit_font.size - 1, bold=True)
-    draw.text((88, 1260), credit_text[:150], font=credit_font, fill=(255, 255, 255, 210))
-    draw.text((992, 1294), "SAVE • SHARE • DISCOVER", font=get_font(17, bold=True), fill=ACCENT, anchor="ra")
+    draw.text((64, 1300), credit_text[:130], font=credit_font, fill=(255, 255, 255, 220),
+              stroke_width=1, stroke_fill=(0, 0, 0, 140))
+    draw.text((1010, 1300), "SAVE • SHARE", font=get_font(16, bold=True), fill=ACCENT,
+              anchor="ra", stroke_width=1, stroke_fill=(0, 0, 0, 120))
     return canvas.convert("RGB")
 
 
-# Obtain six distinct historical images (or six illustrated fallbacks), one per slide.
+# Obtain six distinct, correctly licensed historical images, one per slide.
 image_queries = story.get("image_queries", [])
 artworks = []
 credits = []
 used_titles = set()
 for index, slide in enumerate(story["slides"], 1):
     query = image_queries[index - 1] if len(image_queries) >= index else f"{story['title']} {slide[0]}"
-    candidates = [
-        query,
-        f"{story['theme']} ancient art artefact museum",
-        f"{story['title']} historical painting sculpture",
-    ]
+    candidates = (
+        [query] if query.startswith("File:") else [
+            query,
+            " ".join(query.split()[:2]),
+            story["theme"],
+        ]
+    )
     art = None
     for candidate in candidates:
         art = commons_artwork(candidate, excluded_titles=used_titles)
@@ -316,7 +357,10 @@ for index, slide in enumerate(story["slides"], 1):
         used_titles.add(art["title"])
         print(f"Slide {index}: selected Commons artwork {art['title']} ({art['license']})")
     else:
-        print(f"Slide {index}: using original illustrated fallback; no suitable open image found for {query!r}")
+        raise RuntimeError(
+            f"No suitably licensed historical image found for slide {index} ({query!r}). "
+            "No carousel was posted. Add a verified public-domain or CC BY/CC BY-SA Commons image for this slide."
+        )
     artworks.append(art)
     if art:
         credits.append({
