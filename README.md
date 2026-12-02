@@ -12,17 +12,18 @@ A cloud-only GitHub Actions workflow for publishing one six-slide Instagram caro
 
 ## Configure secrets before publishing
 
-In **Settings → Secrets and variables → Actions**, add repository secrets:
+In **Settings → Secrets and variables → Actions**, add this repository secret:
 
-- `INSTAGRAM_USER_ID`: the Instagram professional account ID returned for your Creator account in the `user_id` returned by Instagram Login's `GET /me?fields=user_id,username` request; do not use the separate `id` field.
 - `INSTAGRAM_ACCESS_TOKEN`: a valid Instagram Login access token authorised with `instagram_business_basic` and `instagram_business_content_publish`.
+
+The workflow obtains the publishing account's `user_id` from Meta automatically and checks that the authorised username is exactly `lamplightlegendstv`. You do not need an `INSTAGRAM_USER_ID` secret.
 
 Never put tokens in files, commits, issues, or chat messages. The repository is public; its code and generated images are visible to everyone, but Actions secrets are not.
 
 ## First run
 
 1. Confirm the Instagram account is Creator or Business.
-2. Create/configure a Meta developer app with the Instagram product and Instagram Login. Authorise your Creator account with `instagram_business_basic` and `instagram_business_content_publishing`, then retrieve the Instagram professional account ID and access token.
+2. Create/configure a Meta developer app with the Instagram product and Instagram Login. Authorise `@lamplightlegendstv` with `instagram_business_basic` and `instagram_business_content_publish`, then generate the Instagram Login access token.
 3. Add the `INSTAGRAM_ACCESS_TOKEN` Actions secret above.
 4. Open **Actions → Live Light Legends daily carousel → Run workflow** only when ready for a real public Instagram post.
 5. Check the Actions run log and Instagram account to verify the post.
