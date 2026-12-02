@@ -10,6 +10,7 @@ on:
       - "requirements.txt"
       - "youtube_upload.py"
       - "authorize_youtube.py"
+      - "preview_video.py"
       - ".github/workflows/daily.yml"
   schedule:
     - cron: "0 * * * *"
@@ -60,7 +61,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Check Python syntax
-        run: python -m py_compile publish.py youtube_upload.py authorize_youtube.py
+        run: python -m py_compile publish.py youtube_upload.py authorize_youtube.py preview_video.py
 
       - name: Generate and publish carousel
         env:
@@ -70,6 +71,21 @@ jobs:
           META_API_VERSION: v27.0
           PUBLISH_ENABLED: ${{ (github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && inputs.publish_now) }}
         run: python publish.py
+
+      - name: Build a YouTube Short preview (no publishing)
+        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.publish_now) }}
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: python preview_video.py
+
+      - name: Save YouTube Short preview artifact
+        if: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.publish_now)) && success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-short-preview-${{ github.run_id }}
+          path: youtube-short-preview.mp4
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Upload the oldest pending YouTube Short
         if: ${{ always() && steps.install-dependencies.outcome == 'success' }}
