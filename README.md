@@ -1,6 +1,6 @@
 # Live Light Legends — GitHub cloud autopublisher
 
-A cloud-only GitHub Actions workflow for publishing one six-slide Instagram carousel daily at 20:00 Europe/Dublin. It does not require your Mac to be on.
+A cloud-only GitHub Actions workflow for publishing one six-slide Instagram carousel daily to **@lamplightlegendstv** at 20:00 Europe/Dublin. It does not require your Mac to be on.
 
 ## What this version does
 
@@ -14,8 +14,8 @@ A cloud-only GitHub Actions workflow for publishing one six-slide Instagram caro
 
 In **Settings → Secrets and variables → Actions**, add repository secrets:
 
-- `INSTAGRAM_USER_ID`: the Instagram professional account ID returned for your Creator account in the Instagram Login API flow.
-- `INSTAGRAM_ACCESS_TOKEN`: a valid Instagram Login access token authorised with `instagram_business_basic` and `instagram_business_content_publishing`.
+- `INSTAGRAM_USER_ID`: the Instagram professional account ID returned for your Creator account in the `user_id` returned by Instagram Login's `GET /me?fields=user_id,username` request; do not use the separate `id` field.
+- `INSTAGRAM_ACCESS_TOKEN`: a valid Instagram Login access token authorised with `instagram_business_basic` and `instagram_business_content_publish`.
 
 Never put tokens in files, commits, issues, or chat messages. The repository is public; its code and generated images are visible to everyone, but Actions secrets are not.
 
@@ -43,12 +43,12 @@ Add new entries to `content.json` before the queue is exhausted. Each story must
 ## Operational notes
 
 - Instagram's API supports professional accounts (Creator/Business), not personal accounts.
-- Access-token lifetime and renewal requirements depend on Meta's token type and policy. Monitor token validity; expired tokens cause publishing to fail.
+- Instagram Login long-lived user tokens typically expire after 60 days. Refresh the token before expiry and replace the `INSTAGRAM_ACCESS_TOKEN` repository secret; the current workflow does not rotate this secret automatically.
 - The API version is set to `v27.0` (the latest Graph API version currently listed by Meta) and should be reviewed when Meta releases newer versions.
 - Public GitHub repository code/media are visible. Never commit secrets.
 - GitHub Actions schedules can be disabled for public repos after 60 days without repository activity; check the Actions tab periodically.
 
-The Instagram Login permission names are documented in Meta's Instagram API changelog. Meta's Platform Versioning documentation currently lists Graph API `v27.0` as latest.
+Meta's Instagram Login changelog describes the Instagram-only API and its permission family. Meta's Tech Providers permission list uses the publishing scope name `instagram_business_content_publish`. The workflow also checks `GET /me?fields=user_id,username` and aborts unless the authorised account is @lamplightlegendstv and its `user_id` matches the configured secret.
 
 Official references:
 - https://developers.facebook.com/docs/instagram-platform/
