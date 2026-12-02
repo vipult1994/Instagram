@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.event_name != 'schedule' || vars.PUBLISH_DAILY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -42,7 +43,8 @@ jobs:
       - name: Generate and publish carousel
         env:
           INSTAGRAM_USERNAME: lamplightlegendstv
+          INSTAGRAM_USER_ID: "17841467245768712"
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           META_API_VERSION: v27.0
-          PUBLISH_ENABLED: ${{ github.event_name == 'schedule' || inputs.publish_now }}
+          PUBLISH_ENABLED: ${{ (github.event_name == 'schedule' && vars.PUBLISH_DAILY == 'true') || (github.event_name == 'workflow_dispatch' && inputs.publish_now) }}
         run: python publish.py
