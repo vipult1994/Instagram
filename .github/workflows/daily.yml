@@ -1,4 +1,4 @@
-name: Live Light Legends hourly carousel
+name: Live Light Legends Instagram + YouTube
 
 on:
   push:
@@ -7,6 +7,10 @@ on:
       - "publish.py"
       - "content.json"
       - "README.md"
+      - "requirements.txt"
+      - "youtube_upload.py"
+      - "authorize_youtube.py"
+      - ".github/workflows/daily.yml"
   schedule:
     - cron: "0 * * * *"
       timezone: "Europe/Dublin"
@@ -28,7 +32,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -40,13 +44,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
+      - name: Ensure FFmpeg is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - id: install-dependencies
+        name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Check Python syntax
-        run: python -m py_compile publish.py
+        run: python -m py_compile publish.py youtube_upload.py authorize_youtube.py
 
       - name: Generate and publish carousel
         env:
@@ -56,3 +68,13 @@ jobs:
           META_API_VERSION: v27.0
           PUBLISH_ENABLED: ${{ (github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && inputs.publish_now) }}
         run: python publish.py
+
+      - name: Upload the oldest pending YouTube Short
+        if: ${{ always() && steps.install-dependencies.outcome == 'success' }}
+        env:
+          YOUTUBE_CHANNEL_ID: "UC8V5edY-YK1KGGmQBHTnvRg"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          PUBLISH_ENABLED: ${{ (github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && inputs.publish_now) }}
+        run: python youtube_upload.py
