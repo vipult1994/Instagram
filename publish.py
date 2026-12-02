@@ -141,10 +141,11 @@ for item in items:
     available.append(item)
 
 if not available:
-    raise SystemExit(
+    print(
         "No unused stories remain. All queued stories were published or overlap previously published "
-        "fact IDs/content. Add new, fact-checked stories with genuinely new fact_ids; refusing to repeat."
+        "fact IDs/content. Refusing to repeat; the YouTube step may still upload an older pending Short."
     )
+    raise SystemExit(0)
 
 story = available[0]
 story_fingerprint = story_content_fingerprint(story)
@@ -465,18 +466,34 @@ for index, slide in enumerate(story["slides"], 1):
 credits_path = outdir / "credits.json"
 credits_path.write_text(json.dumps(credits, indent=2, ensure_ascii=False), encoding="utf-8")
 
+def git_commit_and_push(paths, message):
+    """Commit files, rebasing once if another GitHub workflow/editor pushed first."""
+    subprocess.run(["git", "add", *paths], cwd=ROOT, check=True)
+    commit = subprocess.run(
+        [
+            "git", "-c", "user.name=github-actions[bot]",
+            "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+            "commit", "-m", message,
+        ],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    if commit.returncode != 0:
+        details = (commit.stdout + commit.stderr).lower()
+        if "nothing to commit" not in details:
+            raise RuntimeError("Git commit failed: " + (commit.stdout + commit.stderr)[-1500:])
+        return
+    push = subprocess.run(["git", "push"], cwd=ROOT, capture_output=True, text=True)
+    if push.returncode != 0:
+        print("Git push raced with another repository update; rebasing and retrying.")
+        subprocess.run(["git", "pull", "--rebase", "origin", BRANCH], cwd=ROOT, check=True)
+        subprocess.run(["git", "push"], cwd=ROOT, check=True)
+
+
 # Commit generated images and their source credits before using the public image URLs.
-subprocess.run(["git", "add", "media"], cwd=ROOT, check=True)
-subprocess.run(
-    [
-        "git", "-c", "user.name=github-actions[bot]",
-        "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "-m", f"Add carousel media for {today} {run_stamp} ({story['id']})",
-    ],
-    cwd=ROOT,
-    check=False,
+git_commit_and_push(
+    ["media"],
+    f"Add carousel media for {today} {run_stamp} ({story['id']})",
 )
-subprocess.run(["git", "push"], cwd=ROOT, check=True)
 
 if os.getenv("PUBLISH_ENABLED", "true").strip().lower() not in ("1", "true", "yes"):
     print("DRY RUN COMPLETE: six visual slides and image credits were committed; no Instagram post was created.")
@@ -559,25 +576,25 @@ state.setdefault("published_image_titles", [])
 state["published_image_titles"].extend(
     art["title"] for art in artworks if art["title"] not in set(state["published_image_titles"])
 )
-state["last_published"] = {
+published_record = {
     "date": today,
     "time": run_stamp,
     "published_at": run_at.isoformat(),
     "story_id": story["id"],
+    "title": story["title"],
+    "caption": story["caption"],
+    "hashtags": story.get("hashtags", []),
+    "source_note": story.get("source_note", ""),
+    "media_folder": media_folder,
     "instagram_media_id": published.get("id"),
 }
+state["last_published"] = published_record
+state.setdefault("published_history", []).append(published_record)
 state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
-subprocess.run(["git", "add", "state.json"], cwd=ROOT, check=True)
-subprocess.run(
-    [
-        "git", "-c", "user.name=github-actions[bot]",
-        "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "-m", f"Record Instagram publication {today} {run_stamp} ({story['id']})",
-    ],
-    cwd=ROOT,
-    check=False,
+git_commit_and_push(
+    ["state.json"],
+    f"Record Instagram publication {today} {run_stamp} ({story['id']})",
 )
-subprocess.run(["git", "push"], cwd=ROOT, check=True)
 
 print(f"Published {story['title']} — Instagram media ID {published.get('id')}")
 print("Editorial source note:", story["source_note"])
