@@ -48,7 +48,9 @@ Add new entries to `content.json` before the queue is exhausted. Each story must
 - Public GitHub repository code/media are visible. Never commit secrets.
 - GitHub Actions schedules can be disabled for public repos after 60 days without repository activity; check the Actions tab periodically.
 
-The Instagram Login permission names are documented in Meta's Instagram API changelog. Meta's Platform Versioning documentation currently lists Graph API `v27.0` as latest.\n\nOfficial references:
+The Instagram Login permission names are documented in Meta's Instagram API changelog. Meta's Platform Versioning documentation currently lists Graph API `v27.0` as latest.
+
+Official references:
 - https://developers.facebook.com/docs/instagram-platform/
 - https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/content-publishing/
 - https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
