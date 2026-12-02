@@ -25,8 +25,9 @@ Never put tokens in files, commits, issues, or chat messages. The repository is 
 1. Confirm the Instagram account is Creator or Business.
 2. Create/configure a Meta developer app with the Instagram product and Instagram Login. Authorise `@lamplightlegendstv` with `instagram_business_basic` and `instagram_business_content_publish`, then generate the Instagram Login access token.
 3. Add the `INSTAGRAM_ACCESS_TOKEN` Actions secret above.
-4. Open **Actions → Live Light Legends daily carousel → Run workflow** only when ready for a real public Instagram post.
-5. Check the Actions run log and Instagram account to verify the post.
+4. Open **Actions → Live Light Legends daily carousel → Run workflow**. Leave **Publish to Instagram now?** set to false for the first run. This validates the token, confirms the handle, renders the six slides, and commits the images without publishing.
+5. Review the generated images in the `media/` folder in the repository. When ready for a real public post, run the workflow again and set **Publish to Instagram now?** to true.
+6. Scheduled runs publish automatically at the configured daily time.
 
 The scheduled workflow runs daily at 20:00 Europe/Dublin. GitHub scheduled runs are best-effort and may be delayed; they are not guaranteed to publish at the exact minute. The timezone setting follows Irish daylight-saving changes.
 
