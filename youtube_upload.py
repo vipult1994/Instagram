@@ -167,10 +167,22 @@ def git_commit_and_push(path, message):
     if commit.returncode != 0 and "nothing to commit" not in (commit.stdout + commit.stderr).lower():
         raise RuntimeError("Could not commit YouTube upload state: " + (commit.stdout + commit.stderr)[-1500:])
     if commit.returncode == 0:
-        push = subprocess.run(["git", "push"], cwd=ROOT, capture_output=True, text=True)
-        if push.returncode != 0:
-            subprocess.run(["git", "pull", "--rebase", "origin", BRANCH], cwd=ROOT, check=True)
-            subprocess.run(["git", "push"], cwd=ROOT, check=True)
+        for attempt in range(1, 4):
+            push = subprocess.run(["git", "push"], cwd=ROOT, capture_output=True, text=True)
+            if push.returncode == 0:
+                return
+            fetch = subprocess.run(
+                ["git", "fetch", "origin", BRANCH], cwd=ROOT, capture_output=True, text=True
+            )
+            if fetch.returncode != 0:
+                raise RuntimeError("Git fetch failed: " + (fetch.stdout + fetch.stderr)[-1500:])
+            rebase = subprocess.run(
+                ["git", "rebase", f"origin/{BRANCH}"], cwd=ROOT, capture_output=True, text=True
+            )
+            if rebase.returncode != 0:
+                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, check=False)
+                raise RuntimeError("Git rebase failed: " + (rebase.stdout + rebase.stderr)[-2000:])
+        raise RuntimeError("Git push failed after three fetch/rebase retries.")
 
 story_caption = item.get("caption", "")
 source_note = item.get("source_note", "")
