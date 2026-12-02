@@ -50,7 +50,7 @@ Add new entries to `content.json` before the queue is exhausted. Each story must
 - Instagram's API supports professional accounts (Creator/Business), not personal accounts.
 - The selected Unified Login configuration specifies a non-expiring system-user access token. Meta can still revoke access or change app/asset permissions; if API calls stop working, generate a replacement SUAT and update the repository secret.
 - The API version is set to `v27.0` and should be reviewed when Meta releases newer versions.
-- Wikimedia Commons images are selected only when their metadata reports Public Domain, CC0, CC BY or CC BY-SA with no NonCommercial or NoDerivatives restriction. Attribution is printed on the slide and included with source links in the caption. The initial Persephone carousel uses six specifically identified Commons files with documented reuse status.
+- Wikimedia Commons images are selected only when their metadata reports Public Domain, CC0, CC BY or CC BY-SA with no NonCommercial or NoDerivatives restriction. Attribution is printed on the slide and included with source links in the caption. Image dimensions are explicitly requested through MediaWiki's `iiprop=size` property; missing or unsuitable images stop the run rather than produce placeholder slides. The initial Persephone carousel uses six specifically identified Commons files with documented reuse status.
 - Public GitHub repository code/media are visible. Never commit secrets.
 - GitHub Actions schedules can be disabled for public repos after 60 days without repository activity; check the Actions tab periodically.
 
