@@ -23,7 +23,7 @@ Never put tokens in files, commits, issues, or chat messages. The repository is 
 
 1. Confirm the Instagram account is Creator or Business.
 2. Create/configure a Meta developer app with the Instagram product and Instagram Login. Authorise your Creator account with `instagram_business_basic` and `instagram_business_content_publishing`, then retrieve the Instagram professional account ID and access token.
-3. Add both Actions secrets above.
+3. Add the `INSTAGRAM_ACCESS_TOKEN` Actions secret above.
 4. Open **Actions → Live Light Legends daily carousel → Run workflow** only when ready for a real public Instagram post.
 5. Check the Actions run log and Instagram account to verify the post.
 
@@ -48,7 +48,7 @@ Add new entries to `content.json` before the queue is exhausted. Each story must
 - Public GitHub repository code/media are visible. Never commit secrets.
 - GitHub Actions schedules can be disabled for public repos after 60 days without repository activity; check the Actions tab periodically.
 
-Meta's Instagram Login changelog describes the Instagram-only API and its permission family. Meta's Tech Providers permission list uses the publishing scope name `instagram_business_content_publish`. The workflow also checks `GET /me?fields=user_id,username` and aborts unless the authorised account is @lamplightlegendstv and its `user_id` matches the configured secret.
+Meta's Instagram Login changelog describes the Instagram-only API and its permission family. Meta's Tech Providers permission list uses the publishing scope name `instagram_business_content_publish`. The workflow checks `GET /me?fields=user_id,username` and aborts unless the authorised account is @lamplightlegendstv.
 
 Official references:
 - https://developers.facebook.com/docs/instagram-platform/
