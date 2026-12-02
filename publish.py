@@ -143,6 +143,10 @@ subprocess.run(
 )
 subprocess.run(["git", "push"], cwd=ROOT, check=True)
 
+if os.getenv("PUBLISH_ENABLED", "true").strip().lower() not in ("1", "true", "yes"):
+    print("DRY RUN COMPLETE: images were rendered and committed; no Instagram post was created.")
+    raise SystemExit(0)
+
 def api_post(endpoint, data):
     response = requests.post(
         f"{base}/{endpoint}",
