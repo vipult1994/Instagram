@@ -73,13 +73,13 @@ jobs:
         run: python publish.py
 
       - name: Build a narrated, sound-designed YouTube Short preview (no publishing)
-        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.publish_now) }}
+        if: ${{ false }} # Enable only after a reviewed narration script exists for the selected story.
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: python preview_video.py
 
       - name: Save YouTube Short preview artifact
-        if: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.publish_now)) && success() }}
+        if: ${{ false }} # Preview artifact is disabled together with the unsupported automatic video build.
         uses: actions/upload-artifact@v4
         with:
           name: youtube-short-preview-${{ github.run_id }}
