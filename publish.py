@@ -137,7 +137,7 @@ def commons_artwork(query, excluded_titles=None):
             COMMONS_API,
             params={
                 "action": "query", "prop": "imageinfo", "titles": "|".join(titles),
-                "iiprop": "url|extmetadata", "iiurlwidth": 2000, "format": "json"
+                "iiprop": "url|size|extmetadata", "iiurlwidth": 2000, "format": "json"
             },
             timeout=30,
         )
@@ -342,10 +342,14 @@ used_titles = set()
 for index, slide in enumerate(story["slides"], 1):
     query = image_queries[index - 1] if len(image_queries) >= index else f"{story['title']} {slide[0]}"
     candidates = (
-        [query] if query.startswith("File:") else [
+        [
+            query,
+            query.replace("File:", "").replace(".jpg", "").replace(".JPG", ""),
+            f"{story['theme']} painting sculpture artefact",
+        ] if query.startswith("File:") else [
             query,
             " ".join(query.split()[:2]),
-            story["theme"],
+            f"{story['theme']} painting sculpture artefact",
         ]
     )
     art = None
