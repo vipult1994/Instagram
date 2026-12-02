@@ -27,6 +27,11 @@ BRANCH = os.getenv("GITHUB_REF_NAME", "main")
 def enabled(value):
     return str(value or "").strip().lower() in {"1", "true", "yes"}
 
+# Safety gate: preview approval is separate from Instagram's publishing switch.
+if not enabled(os.getenv("YOUTUBE_PUBLISH_APPROVED")):
+    print("YouTube upload locked: waiting for explicit approval of the narrated preview.")
+    raise SystemExit(0)
+
 if not enabled(os.getenv("PUBLISH_ENABLED")):
     print("YouTube upload skipped: this workflow run is a preview, not a live publishing run.")
     raise SystemExit(0)
