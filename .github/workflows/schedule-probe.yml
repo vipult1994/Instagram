@@ -2,8 +2,7 @@ name: Instagram schedule diagnostic (no publishing)
 
 on:
   schedule:
-    - cron: "48 * * * *"
-      timezone: "Europe/Dublin"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,4 +19,3 @@ jobs:
           echo "event_name=${{ github.event_name }}"
           echo "branch=${{ github.ref_name }}"
           echo "utc_time=$(date -u --iso-8601=seconds)"
-          echo "dublin_time=$(TZ=Europe/Dublin date --iso-8601=seconds)"
