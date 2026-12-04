@@ -1,15 +1,21 @@
 {
   "published_ids": [
-    "persephone-seasons"
+    "persephone-seasons",
+    "gita-chariot"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
     "persephone-pomegranate-underworld-stay-versions",
     "persephone-eleusinian-mysteries-ritual-connection",
-    "persephone-homeric-hymn-seasonal-cycle"
+    "persephone-homeric-hymn-seasonal-cycle",
+    "gita-arjuna-sees-kin-before-battle",
+    "gita-krishna-as-arjunas-charioteer",
+    "gita-action-without-attachment-karma-yoga",
+    "gita-paths-action-knowledge-devotion"
   ],
   "published_content_hashes": [
-    "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2"
+    "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
+    "b04f32c001aa71457fa43a28680c8dceea66605112a1d0f04b34f61c5cccf585"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -17,25 +23,31 @@
     "Statue of Persephone at Eleusis, Roman period.jpg",
     "Demeter Greek Goddess of Harvest and Agriculture.jpg",
     "Persephone of Eleusis statue 01.jpg",
-    "Persephone of Eleusis statue 02.jpg"
+    "Persephone of Eleusis statue 02.jpg",
+    "Krishna Arjuna Gita.jpg",
+    "Statue in Jakarta.JPG",
+    "BhagavadGita-19th-century-Illustrated-Sanskrit-Chapter 1.20.21.jpg",
+    "The Role of Sri Krishna in The Mahabharata.pdf",
+    "Krishna Mediating between the Pandavas and Kauravas, from an illustrated manuscript of the Razmnama (Mahabharata).jpg",
+    "Shri Gobinda Chandra Roy - Battle Scene - 2003.111.b - Cleveland Museum of Art.tif"
   ],
   "last_published": {
-    "date": "2026-12-02",
-    "time": "2022",
-    "published_at": "2026-12-02T20:22:19.481240+00:00",
-    "story_id": "persephone-seasons",
-    "title": "Why the Greeks Told the Story of Persephone",
-    "caption": "The Greek myth of Persephone is more than an explanation for changing seasons. It is a story about grief, reunion, and the rhythms of life and loss. The best-known ancient literary source is the Homeric Hymn to Demeter, though traditions and details differ.\n\nWhich part of this myth stays with you most? Save this story for your next mythology deep dive.",
+    "date": "2026-12-04",
+    "time": "1244",
+    "published_at": "2026-12-04T12:44:43.349839+00:00",
+    "story_id": "gita-chariot",
+    "title": "The Chariot on the Battlefield",
+    "caption": "The Bhagavad Gita begins with a deeply human dilemma: what should we do when duty, affection, and fear collide? Its dialogue between Arjuna and Krishna has inspired many philosophical and devotional interpretations.\n\nIts teaching on action without attachment is subtle, not a shortcut around responsibility. What does acting with integrity mean to you?",
     "hashtags": [
-      "#GreekMythology",
-      "#Persephone",
-      "#AncientGreece",
-      "#Mythology",
+      "#BhagavadGita",
+      "#IndianPhilosophy",
+      "#AncientWisdom",
+      "#Dharma",
       "#LiveLightLegends"
     ],
-    "source_note": "Homeric Hymn to Demeter; compare later ancient and modern retellings. Mythological narrative, not a historical event.",
-    "media_folder": "media/2026-12-02/2022-46962440444-persephone-seasons",
-    "instagram_media_id": "17914793949562963"
+    "source_note": "Bhagavad Gita, especially chapters 1\u20133. Interpretations vary among Hindu philosophical traditions.",
+    "media_folder": "media/2026-12-04/1244-47297198997-gita-chariot",
+    "instagram_media_id": "18118075439521256"
   },
   "published_history": [
     {
@@ -55,6 +67,24 @@
       "source_note": "Homeric Hymn to Demeter; compare later ancient and modern retellings. Mythological narrative, not a historical event.",
       "media_folder": "media/2026-12-02/2022-46962440444-persephone-seasons",
       "instagram_media_id": "17914793949562963"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "1244",
+      "published_at": "2026-12-04T12:44:43.349839+00:00",
+      "story_id": "gita-chariot",
+      "title": "The Chariot on the Battlefield",
+      "caption": "The Bhagavad Gita begins with a deeply human dilemma: what should we do when duty, affection, and fear collide? Its dialogue between Arjuna and Krishna has inspired many philosophical and devotional interpretations.\n\nIts teaching on action without attachment is subtle, not a shortcut around responsibility. What does acting with integrity mean to you?",
+      "hashtags": [
+        "#BhagavadGita",
+        "#IndianPhilosophy",
+        "#AncientWisdom",
+        "#Dharma",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Bhagavad Gita, especially chapters 1\u20133. Interpretations vary among Hindu philosophical traditions.",
+      "media_folder": "media/2026-12-04/1244-47297198997-gita-chariot",
+      "instagram_media_id": "18118075439521256"
     }
   ]
 }
