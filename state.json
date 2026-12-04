@@ -1,7 +1,8 @@
 {
   "published_ids": [
     "persephone-seasons",
-    "gita-chariot"
+    "gita-chariot",
+    "alexandria-library"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -11,11 +12,16 @@
     "gita-arjuna-sees-kin-before-battle",
     "gita-krishna-as-arjunas-charioteer",
     "gita-action-without-attachment-karma-yoga",
-    "gita-paths-action-knowledge-devotion"
+    "gita-paths-action-knowledge-devotion",
+    "alexandria-ptolemaic-institute-knowledge-project",
+    "alexandria-collection-size-ancient-testimony-uncertain",
+    "alexandria-hellenistic-scholarship-research-fields",
+    "alexandria-library-decline-multiple-events"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
-    "b04f32c001aa71457fa43a28680c8dceea66605112a1d0f04b34f61c5cccf585"
+    "b04f32c001aa71457fa43a28680c8dceea66605112a1d0f04b34f61c5cccf585",
+    "e13680ae2f2fc890a8444ac0ef91c23b3a151598af4a9815de2cd003f5123bb1"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -29,25 +35,30 @@
     "BhagavadGita-19th-century-Illustrated-Sanskrit-Chapter 1.20.21.jpg",
     "The Role of Sri Krishna in The Mahabharata.pdf",
     "Krishna Mediating between the Pandavas and Kauravas, from an illustrated manuscript of the Razmnama (Mahabharata).jpg",
-    "Shri Gobinda Chandra Roy - Battle Scene - 2003.111.b - Cleveland Museum of Art.tif"
+    "Shri Gobinda Chandra Roy - Battle Scene - 2003.111.b - Cleveland Museum of Art.tif",
+    "Ancientlibraryalex.jpg",
+    "Edwin Smith Papyrus v2.jpg",
+    "Group among the Ruins of Alexandria (1878) - TIMEA.jpg",
+    "Istanbul Archaeological Museum Stele of Hekatodoros\u2019 son, a scholar athlete, Hellenistic, 2nd century BC 9796.jpg",
+    "Ancient scrolls in Istambouleye (i.e., Stambouli) Synagogue, interior. In Old City of Jerusalem LOC matpc.14449.tif"
   ],
   "last_published": {
     "date": "2026-12-04",
-    "time": "1244",
-    "published_at": "2026-12-04T12:44:43.349839+00:00",
-    "story_id": "gita-chariot",
-    "title": "The Chariot on the Battlefield",
-    "caption": "The Bhagavad Gita begins with a deeply human dilemma: what should we do when duty, affection, and fear collide? Its dialogue between Arjuna and Krishna has inspired many philosophical and devotional interpretations.\n\nIts teaching on action without attachment is subtle, not a shortcut around responsibility. What does acting with integrity mean to you?",
+    "time": "1726",
+    "published_at": "2026-12-04T17:26:24.152327+00:00",
+    "story_id": "alexandria-library",
+    "title": "The Library of Alexandria: A Dream of Knowledge",
+    "caption": "The Library of Alexandria has become a symbol of humanity's ambition to gather knowledge. The real history is more complex than the familiar story of one fire destroying everything: the institution's decline unfolded over time, and many details remain debated.\n\nWhat kind of knowledge do you think every generation should preserve?",
     "hashtags": [
-      "#BhagavadGita",
-      "#IndianPhilosophy",
-      "#AncientWisdom",
-      "#Dharma",
+      "#Alexandria",
+      "#AncientEgypt",
+      "#HistoryOfKnowledge",
+      "#AncientHistory",
       "#LiveLightLegends"
     ],
-    "source_note": "Bhagavad Gita, especially chapters 1\u20133. Interpretations vary among Hindu philosophical traditions.",
-    "media_folder": "media/2026-12-04/1244-47297198997-gita-chariot",
-    "instagram_media_id": "18118075439521256"
+    "source_note": "Ancient testimonia including Strabo, Geography 17.1.8; modern scholarship debates the library's size, chronology, and decline.",
+    "media_folder": "media/2026-12-04/1726-47386983286-alexandria-library",
+    "instagram_media_id": "17981187650932842"
   },
   "published_history": [
     {
@@ -85,6 +96,24 @@
       "source_note": "Bhagavad Gita, especially chapters 1\u20133. Interpretations vary among Hindu philosophical traditions.",
       "media_folder": "media/2026-12-04/1244-47297198997-gita-chariot",
       "instagram_media_id": "18118075439521256"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "1726",
+      "published_at": "2026-12-04T17:26:24.152327+00:00",
+      "story_id": "alexandria-library",
+      "title": "The Library of Alexandria: A Dream of Knowledge",
+      "caption": "The Library of Alexandria has become a symbol of humanity's ambition to gather knowledge. The real history is more complex than the familiar story of one fire destroying everything: the institution's decline unfolded over time, and many details remain debated.\n\nWhat kind of knowledge do you think every generation should preserve?",
+      "hashtags": [
+        "#Alexandria",
+        "#AncientEgypt",
+        "#HistoryOfKnowledge",
+        "#AncientHistory",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Ancient testimonia including Strabo, Geography 17.1.8; modern scholarship debates the library's size, chronology, and decline.",
+      "media_folder": "media/2026-12-04/1726-47386983286-alexandria-library",
+      "instagram_media_id": "17981187650932842"
     }
   ]
 }
