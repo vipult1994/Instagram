@@ -4,7 +4,8 @@
     "gita-chariot",
     "alexandria-library",
     "indus-seals",
-    "stoic-control"
+    "stoic-control",
+    "roman-concrete"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -26,14 +27,19 @@
     "epictetus-enchiridion-control-dichotomy",
     "stoic-practice-judgement-and-choice",
     "stoicism-not-emotional-numbness",
-    "stoicism-agency-not-passive-injustice"
+    "stoicism-agency-not-passive-injustice",
+    "roman-concrete-pozzolana-volcanic-ash-lime",
+    "roman-marine-concrete-seawater-mineral-reactions",
+    "roman-concrete-mixes-vary-by-place-and-use",
+    "roman-techniques-modern-materials-research"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
     "b04f32c001aa71457fa43a28680c8dceea66605112a1d0f04b34f61c5cccf585",
     "e13680ae2f2fc890a8444ac0ef91c23b3a151598af4a9815de2cd003f5123bb1",
     "b5e88cd7b656529a6903497d245c58b1633240121903053ed4d6456d8e4fbf34",
-    "0b3ba5420c6e493698f3c804f9aef9a7459f87e38d784f618af95e33d5949d2b"
+    "0b3ba5420c6e493698f3c804f9aef9a7459f87e38d784f618af95e33d5949d2b",
+    "fb41353e51f86cf8e665df1ca7c8bde3240c4f91a6e5ccafcb38c197fd793a38"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -64,25 +70,31 @@
     "Marcus Aurelius Arch Tripoli Libya.jpg",
     "Epidauros Philosopher bust NAMA 582 Athens Greece.jpg",
     "Cornelis van Poelenburch - Roman Ruins - WGA18013.jpg",
-    "Epicteti Enchiridion Latinis versibus adumbratum (IA epictetienchirid00epic).pdf"
+    "Epicteti Enchiridion Latinis versibus adumbratum (IA epictetienchirid00epic).pdf",
+    "CMU Concrete Roman.png",
+    "Rome (IT), Pantheon -- 2013 -- 3572.jpg",
+    "The Harbour Temple, Xanten, Germany (8178226026).jpg",
+    "Kibyra East Roman bath 9924.jpg",
+    "Ancient Roman architecture in Ostia Antica (2).jpg",
+    "Roman Masonry - geograph.org.uk - 7194243.jpg"
   ],
   "last_published": {
     "date": "2026-12-05",
-    "time": "0828",
-    "published_at": "2026-12-05T08:28:04.016342+00:00",
-    "story_id": "stoic-control",
-    "title": "The Stoic Art of Knowing What You Control",
-    "caption": "A central Stoic exercise is deceptively simple: separate what is within your agency from what is not. Epictetus begins the Enchiridion with this distinction, inviting readers to examine judgement, intention, and choice.\n\nIt is not a command to accept injustice passively. It is a practice for directing effort where it can make a difference.",
+    "time": "1730",
+    "published_at": "2026-12-05T17:30:42.352730+00:00",
+    "story_id": "roman-concrete",
+    "title": "Did Ancient Roman Concrete Have a Built-In Repair Trick?",
+    "caption": "Could an ancient building material help repair its own cracks?\n\nA 2023 study proposed that lime-rich fragments in some Roman concrete can help fill cracks when water reaches them. A Roman-inspired modern mix also sealed induced cracks in experiments.\n\nThe important caveat: this doesn't mean every Roman wall was self-healing. The real story is more interesting than the myth. Which ancient technology should we investigate next?",
     "hashtags": [
-      "#Stoicism",
-      "#Epictetus",
-      "#AncientPhilosophy",
-      "#Wisdom",
+      "#RomanConcrete",
+      "#AncientEngineering",
+      "#MaterialsScience",
+      "#ForgottenKnowledge",
       "#LiveLightLegends"
     ],
-    "source_note": "Epictetus, Enchiridion 1; interpretation should distinguish agency from passive resignation.",
-    "media_folder": "media/2026-12-05/0828-47499231096-stoic-control",
-    "instagram_media_id": "18131449319488563"
+    "source_note": "Seymour et al., Science Advances 9 (2023), doi:10.1126/sciadv.add1602. The paper proposes a lime-clast crack-filling mechanism and demonstrates a Roman-inspired modern mix; it does not establish that all Roman concrete self-healed.",
+    "media_folder": "media/2026-12-05/1730-47548222178-roman-concrete",
+    "instagram_media_id": "18124595500948795"
   },
   "published_history": [
     {
@@ -174,6 +186,24 @@
       "source_note": "Epictetus, Enchiridion 1; interpretation should distinguish agency from passive resignation.",
       "media_folder": "media/2026-12-05/0828-47499231096-stoic-control",
       "instagram_media_id": "18131449319488563"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "1730",
+      "published_at": "2026-12-05T17:30:42.352730+00:00",
+      "story_id": "roman-concrete",
+      "title": "Did Ancient Roman Concrete Have a Built-In Repair Trick?",
+      "caption": "Could an ancient building material help repair its own cracks?\n\nA 2023 study proposed that lime-rich fragments in some Roman concrete can help fill cracks when water reaches them. A Roman-inspired modern mix also sealed induced cracks in experiments.\n\nThe important caveat: this doesn't mean every Roman wall was self-healing. The real story is more interesting than the myth. Which ancient technology should we investigate next?",
+      "hashtags": [
+        "#RomanConcrete",
+        "#AncientEngineering",
+        "#MaterialsScience",
+        "#ForgottenKnowledge",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Seymour et al., Science Advances 9 (2023), doi:10.1126/sciadv.add1602. The paper proposes a lime-clast crack-filling mechanism and demonstrates a Roman-inspired modern mix; it does not establish that all Roman concrete self-healed.",
+      "media_folder": "media/2026-12-05/1730-47548222178-roman-concrete",
+      "instagram_media_id": "18124595500948795"
     }
   ]
 }
