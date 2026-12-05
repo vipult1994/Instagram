@@ -3,7 +3,8 @@
     "persephone-seasons",
     "gita-chariot",
     "alexandria-library",
-    "indus-seals"
+    "indus-seals",
+    "stoic-control"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -21,13 +22,18 @@
     "indus-inscriptions-undeciphered-status",
     "indus-harappa-mohenjo-daro-urban-infrastructure",
     "indus-seal-signs-purpose-language-debate",
-    "indus-decipherment-no-consensus"
+    "indus-decipherment-no-consensus",
+    "epictetus-enchiridion-control-dichotomy",
+    "stoic-practice-judgement-and-choice",
+    "stoicism-not-emotional-numbness",
+    "stoicism-agency-not-passive-injustice"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
     "b04f32c001aa71457fa43a28680c8dceea66605112a1d0f04b34f61c5cccf585",
     "e13680ae2f2fc890a8444ac0ef91c23b3a151598af4a9815de2cd003f5123bb1",
-    "b5e88cd7b656529a6903497d245c58b1633240121903053ed4d6456d8e4fbf34"
+    "b5e88cd7b656529a6903497d245c58b1633240121903053ed4d6456d8e4fbf34",
+    "0b3ba5420c6e493698f3c804f9aef9a7459f87e38d784f618af95e33d5949d2b"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -52,25 +58,31 @@
     "Yogic Seal - Indus Valley.png",
     "Indus script.jpg",
     "Indus pottery figure of horned deity.jpg",
-    "Mohenjo-daro.jpg"
+    "Mohenjo-daro.jpg",
+    "Dimorphic grass skipper (Anthoptus epictetus) male Choco.jpg",
+    "Stoicism (IA stoicism00stociala).pdf",
+    "Marcus Aurelius Arch Tripoli Libya.jpg",
+    "Epidauros Philosopher bust NAMA 582 Athens Greece.jpg",
+    "Cornelis van Poelenburch - Roman Ruins - WGA18013.jpg",
+    "Epicteti Enchiridion Latinis versibus adumbratum (IA epictetienchirid00epic).pdf"
   ],
   "last_published": {
     "date": "2026-12-05",
-    "time": "0011",
-    "published_at": "2026-12-05T00:11:46.948332+00:00",
-    "story_id": "indus-seals",
-    "title": "The Unread Signs of the Indus Civilization",
-    "caption": "The Indus civilization left behind extraordinary cities and thousands of short inscriptions. Yet its signs remain undeciphered, and scholars continue to debate whether they encode language in the way a conventional script does.\n\nThe honest answer is sometimes: we do not know yet. What would you most want to learn about everyday life in the Indus cities?",
+    "time": "0828",
+    "published_at": "2026-12-05T08:28:04.016342+00:00",
+    "story_id": "stoic-control",
+    "title": "The Stoic Art of Knowing What You Control",
+    "caption": "A central Stoic exercise is deceptively simple: separate what is within your agency from what is not. Epictetus begins the Enchiridion with this distinction, inviting readers to examine judgement, intention, and choice.\n\nIt is not a command to accept injustice passively. It is a practice for directing effort where it can make a difference.",
     "hashtags": [
-      "#IndusValleyCivilization",
-      "#Harappan",
-      "#Archaeology",
-      "#AncientIndia",
+      "#Stoicism",
+      "#Epictetus",
+      "#AncientPhilosophy",
+      "#Wisdom",
       "#LiveLightLegends"
     ],
-    "source_note": "Archaeological evidence from Harappa and Mohenjo-daro; status of the Indus signs remains debated.",
-    "media_folder": "media/2026-12-05/0011-47452560269-indus-seals",
-    "instagram_media_id": "18241685539318465"
+    "source_note": "Epictetus, Enchiridion 1; interpretation should distinguish agency from passive resignation.",
+    "media_folder": "media/2026-12-05/0828-47499231096-stoic-control",
+    "instagram_media_id": "18131449319488563"
   },
   "published_history": [
     {
@@ -144,6 +156,24 @@
       "source_note": "Archaeological evidence from Harappa and Mohenjo-daro; status of the Indus signs remains debated.",
       "media_folder": "media/2026-12-05/0011-47452560269-indus-seals",
       "instagram_media_id": "18241685539318465"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "0828",
+      "published_at": "2026-12-05T08:28:04.016342+00:00",
+      "story_id": "stoic-control",
+      "title": "The Stoic Art of Knowing What You Control",
+      "caption": "A central Stoic exercise is deceptively simple: separate what is within your agency from what is not. Epictetus begins the Enchiridion with this distinction, inviting readers to examine judgement, intention, and choice.\n\nIt is not a command to accept injustice passively. It is a practice for directing effort where it can make a difference.",
+      "hashtags": [
+        "#Stoicism",
+        "#Epictetus",
+        "#AncientPhilosophy",
+        "#Wisdom",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Epictetus, Enchiridion 1; interpretation should distinguish agency from passive resignation.",
+      "media_folder": "media/2026-12-05/0828-47499231096-stoic-control",
+      "instagram_media_id": "18131449319488563"
     }
   ]
 }
