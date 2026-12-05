@@ -5,7 +5,7 @@ A cloud-only GitHub Actions workflow configured to publish one six-slide Instagr
 ## What it does
 
 - Uses the reviewed editorial queue in `content.json`; it does not call a paid AI service.
-- Finds six distinct, topic-matched historical paintings, artefacts and photographs from Wikimedia Commons for each carousel.
+- Finds six distinct, topic-matched wildlife and nature photographs from Wikimedia Commons for each carousel.
 - Designs six 1080×1350 slides with edge-to-edge artwork, cinematic gradients, varied layouts, clear hooks, concise copy and progress indicators.
 - Adds creator/licence credits on each slide and full source links in the caption.
 - Refuses to publish if it cannot find six verified, reusable images.
@@ -37,9 +37,9 @@ GitHub scheduled runs are best-effort and may be delayed or skipped; the schedul
 
 ## Duplicate protection and editorial queue
 
-The starter library contains seven unique stories. Each story must have a unique `id`, `theme`, `title`, exactly six [heading, body] slide pairs, `caption`, `hashtags`, a `source_note`, and unique `fact_ids`. The workflow skips stories already published or reusing registered fact IDs, exact carousel text or previously used Commons artwork. It stops rather than recycling a post.
+The starter library contains ten animal and wildlife stories spanning mammals, birds, insects and marine life. Each story must have a unique `id`, `theme`, `title`, exactly six [heading, body] slide pairs, `caption`, `hashtags`, a `source_note`, and unique `fact_ids`. The workflow skips stories already published or reusing registered fact IDs, exact carousel text or previously used Commons artwork. It stops rather than recycling a post.
 
-Add genuinely new, fact-checked stories to `content.json` before the queue is exhausted. This is an editorial duplicate guard, not an automatic fact-checker; historical claims and quotations still need careful research.
+Add genuinely new, fact-checked animal, bird, insect and nature stories to `content.json` before the queue is exhausted. Each story should use engaging hooks, clear explanations, audience questions and reputable fact sources. This is an editorial duplicate guard, not an automatic fact-checker; animal behaviour, scientific claims and quotations still need careful research.
 
 An hourly cadence could mean up to 24 feed carousels a day. That is a high posting frequency, so monitor account status, audience response and Instagram's rules on repetitive or excessive activity.
 
