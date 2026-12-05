@@ -272,49 +272,49 @@
   {
     "id": "roman-concrete",
     "theme": "Forgotten knowledge",
-    "title": "Why Roman Concrete Still Fascinates Engineers",
+    "title": "Could Roman Concrete Heal Its Own Cracks?",
     "slides": [
       [
-        "ROME BUILT TO LAST",
-        "Some Roman structures have endured for centuries. Their concrete still fascinates engineers—but there was no single magic recipe."
+        "A WALL THAT MENDED ITSELF?",
+        "Some Roman concrete may have carried its own repair material. The clue was hiding in tiny white flecks."
       ],
       [
-        "THE SECRET WAS IN THE ASH",
-        "Builders mixed lime with different aggregates. Volcanic ash, called pozzolana, mattered in many Roman techniques."
+        "THE WHITE SPECKS MATTERED",
+        "Researchers studied lime-rich clasts inside 2,000-year-old Roman mortar."
       ],
       [
-        "CONCRETE THAT MET THE SEA",
-        "In marine structures, seawater interacted with volcanic materials and formed minerals researchers still study."
+        "WATER REVEALED THE TRICK",
+        "The proposed mechanism: water reaches the clasts, calcium moves, and minerals can fill small cracks."
       ],
       [
-        "NOT EVERY RECIPE WAS THE SAME",
-        "Materials and methods changed with each site and purpose. Not every Roman building used the same mix."
+        "THE LAB TEST WAS THE TWIST",
+        "A Roman-inspired mix sealed induced cracks in experiments. That is not proof every Roman wall did this."
       ],
       [
-        "ANCIENT ENGINEERING, NEW IDEAS",
-        "Old techniques inspire modern research, but ancient recipes aren't automatically better or safe for today's structures."
+        "ANCIENT RECIPE, MODERN QUESTION",
+        "Could old chemistry inspire longer-lasting concrete? Scientists are still testing the limits."
       ],
       [
-        "WHAT SHOULD SCIENCE STUDY NEXT?",
-        "Which ancient technology deserves a fresh investigation by modern scientists?"
+        "WHAT ELSE DID ROME GET RIGHT?",
+        "Send this to someone who loves clever engineering. Which ancient invention should we investigate next?"
       ]
     ],
-    "caption": "Roman concrete was not a single universal formula. Some marine structures used volcanic ash and lime-based mixtures that interacted with seawater in ways researchers are still studying.\n\nAncient engineering is fascinating precisely because the details matter. What other ancient material or technique deserves a closer look?",
+    "caption": "Could concrete carry its own repair kit? A 2023 study found lime-rich clasts in Roman mortar that may help fill cracks when water reaches them. A Roman-inspired modern mix sealed induced cracks in experiments. Fascinating—but it does not mean every Roman structure healed itself.\n\nWhich ancient technology deserves a closer look next?",
     "hashtags": [
-      "#RomanEngineering",
-      "#AncientRome",
+      "#RomanConcrete",
+      "#AncientEngineering",
       "#MaterialsScience",
       "#ForgottenKnowledge",
       "#LiveLightLegends"
     ],
-    "source_note": "Vitruvius, De Architectura 2.6; modern research on Roman marine concrete, including studies of pozzolanic reactions.",
+    "source_note": "Seymour et al., Science Advances 9 (2023), doi:10.1126/sciadv.add1602. The paper proposes a lime-clast crack-filling mechanism and demonstrates a Roman-inspired modern mix; it does not establish that all Roman concrete self-healed.",
     "image_queries": [
-      "Pantheon Rome",
       "Roman concrete",
-      "Roman harbour",
-      "Vitruvius",
-      "Pozzolana",
-      "Roman architecture"
+      "Pantheon Rome concrete",
+      "Roman harbour concrete",
+      "Roman lime mortar",
+      "Roman architecture ancient",
+      "Roman building masonry"
     ],
     "fact_ids": [
       "roman-concrete-pozzolana-volcanic-ash-lime",
@@ -326,34 +326,34 @@
   {
     "id": "flood-stories",
     "theme": "Cross-cultural connections",
-    "title": "Why Flood Stories Appear in Many Traditions",
+    "title": "A Flood Story Told in Two Ancient Worlds",
     "slides": [
       [
-        "WHY DO FLOODS HAUNT OUR MYTHS?",
-        "Flood stories appear across cultures. They explore destruction, survival, divine power and the hope of beginning again."
+        "A BOAT IN ONE STORY. A FISH IN THE OTHER.",
+        "Two ancient traditions imagine survival after a world-shaking flood. Their details are not the same."
       ],
       [
-        "THE SURVIVOR FROM MESOPOTAMIA",
-        "In the Epic of Gilgamesh, Utnapishtim tells of a flood that nearly ends humankind."
+        "MESOPOTAMIA: BUILD THE BOAT",
+        "In Gilgamesh Tablet XI, Utnapishtim recounts a warning and a vessel built for survival."
       ],
       [
-        "A FISH WARNED MANU",
-        "In the Shatapatha Brahmana, a fish warns Manu of a coming flood and helps him survive."
+        "INDIA: SAVE THE FISH",
+        "In the Shatapatha Brahmana, Manu protects a small fish. It later warns him of a coming flood."
       ],
       [
-        "SIMILAR STORIES, DIFFERENT WORLDS",
-        "Shared motifs do not prove direct borrowing. Each tradition gives its story a distinct meaning and theology."
+        "THE PARALLEL IS NOT PROOF",
+        "Shared flood motifs do not prove that one story was copied from the other."
       ],
       [
-        "MEMORY, DISASTER, RENEWAL",
-        "River floods were real hazards. Stories may preserve memory, explain disaster and imagine renewal."
+        "THE QUESTION IS BIGGER THAN ORIGIN",
+        "Each text explores survival, divine power and renewal in its own cultural world."
       ],
       [
-        "WHICH STORY SHOULD WE COMPARE?",
-        "Which flood tradition should we explore next—and what makes it different?"
+        "WHICH DETAIL STAYED WITH YOU?",
+        "Send this to someone who loves mythology. Which version should we explore more deeply?"
       ]
     ],
-    "caption": "Flood stories are found in several ancient traditions, including Mesopotamian literature and Indian texts. They share some motifs, but their meanings and details are not identical—and resemblance alone cannot prove direct borrowing.\n\nComparative mythology is most interesting when we respect both connection and difference. Which ancient story would you like us to compare next?",
+    "caption": "A boat in one story. A fish in the other. Mesopotamian and Indian texts both preserve powerful flood narratives—but they are not the same story, and similarities alone do not prove direct borrowing.\n\nWhich detail surprised you most: Utnapishtim's vessel or Manu's warning fish?",
     "hashtags": [
       "#ComparativeMythology",
       "#Mesopotamia",
@@ -361,20 +361,182 @@
       "#WorldMythology",
       "#LiveLightLegends"
     ],
-    "source_note": "Epic of Gilgamesh Tablet XI; Atrahasis Epic; Shatapatha Brahmana 1.8.1. Comparative claims require care; do not infer direct transmission from motif similarity alone.",
+    "source_note": "Epic of Gilgamesh, Tablet XI; Shatapatha Brahmana 1.8.1. Comparison of motifs does not establish direct transmission.",
     "image_queries": [
-      "Gilgamesh tablet",
-      "Atrahasis",
-      "Shatapatha Brahmana",
-      "Matsya Manu",
-      "Mesopotamian cuneiform",
-      "Cuneiform tablet"
+      "Gilgamesh flood tablet",
+      "Atrahasis cuneiform tablet",
+      "Shatapatha Brahmana manuscript",
+      "Matsya Manu fish painting",
+      "Mesopotamian cuneiform tablet",
+      "Ancient Indian manuscript flood"
     ],
     "fact_ids": [
       "gilgamesh-tablet-eleven-utnapishtim-flood",
       "shatapatha-brahmana-manu-fish-flood",
       "flood-motif-similarity-not-proof-of-borrowing",
       "mesopotamian-flood-stories-environmental-context"
+    ]
+  },
+  {
+    "id": "antikythera-machine",
+    "theme": "Ancient technology",
+    "title": "The Ancient Greek Machine That Predicted Eclipses",
+    "slides": [
+      [
+        "A SHIPWRECK HID A COMPUTER",
+        "Bronze fragments recovered near Antikythera turned out to be a geared astronomical calculator."
+      ],
+      [
+        "THIRTY GEARS. ANCIENT GREECE.",
+        "Built around the second century BCE, it tracked cycles of the Sun, Moon and calendar."
+      ],
+      [
+        "IT COULD FORECAST ECLIPSES",
+        "Its dials used mathematical cycles to predict solar and lunar eclipses."
+      ],
+      [
+        "X-RAYS REVEALED THE INSIDE",
+        "Modern imaging exposed inscriptions and gear trains hidden inside corroded fragments."
+      ],
+      [
+        "ONE MACHINE. MANY QUESTIONS.",
+        "Its full purpose and place of origin remain debated. One surviving device cannot tell us how common they were."
+      ],
+      [
+        "WHAT WOULD YOU CALCULATE?",
+        "Save this for your next history rabbit hole. What ancient machine should we examine next?"
+      ]
+    ],
+    "caption": "A bronze lump from a shipwreck turned out to be an ancient astronomical calculator. The Antikythera Mechanism used interlocking gears to track celestial cycles and predict eclipses—more than 2,000 years ago.\n\nIts surviving fragments still leave big questions. What other ancient technology do you want us to uncover?",
+    "hashtags": [
+      "#AntikytheraMechanism",
+      "#AncientGreece",
+      "#AncientTechnology",
+      "#HistoryMysteries",
+      "#LiveLightLegends"
+    ],
+    "source_note": "Seiradakis & Edmunds, Nature Astronomy 2 (2018), doi:10.1038/s41550-017-0347-2; Freeth et al., Nature 444 (2006), doi:10.1038/nature05357. The mechanism's exact origin and full purpose remain uncertain.",
+    "image_queries": [
+      "Antikythera mechanism",
+      "Antikythera mechanism fragments",
+      "Antikythera mechanism reconstruction",
+      "Ancient Greek gears",
+      "Antikythera shipwreck",
+      "Ancient Greek astronomy"
+    ],
+    "fact_ids": [
+      "antikythera-second-century-bce-geared-calculator",
+      "antikythera-solar-lunar-eclipse-prediction",
+      "antikythera-surviving-fragments-and-inscriptions",
+      "antikythera-origin-purpose-uncertainties"
+    ]
+  },
+  {
+    "id": "egyptian-workers-strike",
+    "theme": "Everyday life in ancient Egypt",
+    "title": "The Pharaoh's Tomb Builders Went on Strike",
+    "slides": [
+      [
+        "THEY STOPPED BUILDING THE PHARAOH'S TOMB",
+        "When grain rations failed to arrive, Egypt's royal tomb workers walked off the job."
+      ],
+      [
+        "THEIR PAY WAS GRAIN",
+        "At Deir el-Medina, workers relied on regular provisions as payment for their labour."
+      ],
+      [
+        "THEY TOOK THE PROTEST TO TEMPLES",
+        "A papyrus records workers leaving their posts and demanding the rations they were owed."
+      ],
+      [
+        "THEIR WORDS WERE WRITTEN DOWN",
+        "The Turin Strike Papyrus records their cry: “We are hungry!”"
+      ],
+      [
+        "A WORKPLACE DISPUTE, C. 1150 BCE",
+        "This was not a legend. A scribe recorded a real conflict between workers and officials."
+      ],
+      [
+        "WHAT WOULD YOU HAVE DONE?",
+        "Share this with someone who thinks workplace protests are modern."
+      ]
+    ],
+    "caption": "The people building royal tombs in ancient Egypt did something that still feels familiar: they stopped work when their provisions were withheld.\n\nThe Turin Strike Papyrus records workers from Deir el-Medina demanding the grain rations they were owed. History is full of people whose names we have forgotten—but whose voices survived.",
+    "hashtags": [
+      "#AncientEgypt",
+      "#DeirElMedina",
+      "#EverydayHistory",
+      "#HistoryUncovered",
+      "#LiveLightLegends"
+    ],
+    "source_note": "Turin Strike Papyrus, Cat. 1880, Museo Egizio. The papyrus reports a strike during the reign of Ramesses III after workmen's grain rations were suspended.",
+    "image_queries": [
+      "Deir el Medina village",
+      "Turin Strike Papyrus",
+      "Deir el Medina workers",
+      "Ramesses III temple",
+      "Ancient Egyptian hieratic papyrus",
+      "Valley of the Kings tomb workers"
+    ],
+    "fact_ids": [
+      "deir-el-medina-royal-tomb-workers-provisions",
+      "turin-strike-papyrus-ramses-iii-record",
+      "workers-protested-unpaid-grain-rations",
+      "workers-sought-officials-through-temple-sit-ins"
+    ]
+  },
+  {
+    "id": "nanni-copper-complaint",
+    "theme": "Everyday life in ancient Mesopotamia",
+    "title": "The 3,700-Year-Old Complaint About Bad Copper",
+    "slides": [
+      [
+        "THIS CUSTOMER REVIEW IS 3,700 YEARS OLD",
+        "A buyer in ancient Ur complained that a merchant had not delivered the copper he was promised."
+      ],
+      [
+        "THE CUSTOMER HAD A NAME",
+        "Nanni wrote to the merchant Ea-nasir after receiving copper he considered inferior."
+      ],
+      [
+        "THE DISPUTE WAS NOT NEW",
+        "The surviving tablet refers to broken promises and frustration over earlier dealings."
+      ],
+      [
+        "THE REVIEW WAS PRESSED INTO CLAY",
+        "The complaint survives in cuneiform on a clay tablet from the city of Ur."
+      ],
+      [
+        "TRADE HAS ALWAYS NEEDED TRUST",
+        "Long-distance commerce depended on quality, reputation and keeping a promise."
+      ],
+      [
+        "WOULD YOU BUY FROM HIM AGAIN?",
+        "Send this to the friend who writes the best reviews. Would Ea-nasir get yours?"
+      ]
+    ],
+    "caption": "One of history's most relatable documents is a complaint about a bad delivery. Around 3,700 years ago, a customer named Nanni wrote to a merchant called Ea-nasir about copper he believed was below the promised quality.\n\nThe tablet survived in clay. Some customer-service arguments really do last forever.",
+    "hashtags": [
+      "#AncientMesopotamia",
+      "#Cuneiform",
+      "#EverydayHistory",
+      "#AncientTrade",
+      "#LiveLightLegends"
+    ],
+    "source_note": "Old Babylonian complaint tablet from Ur, traditionally identified as Nanni's letter to Ea-nasir, c. 1750 BCE; see A. Leo Oppenheim, Letters from Mesopotamia, and the Guinness World Records entry for the oldest written customer complaint.",
+    "image_queries": [
+      "Ea nasir complaint tablet",
+      "Nanni copper complaint cuneiform",
+      "Ur Iraq ancient ruins",
+      "Old Babylonian cuneiform tablet",
+      "Ancient copper ingot Mesopotamia",
+      "Mesopotamian merchant tablet"
+    ],
+    "fact_ids": [
+      "ea-nasir-nanni-copper-complaint-tablet",
+      "old-babylonian-copper-quality-dispute-ur",
+      "cuneiform-letter-customer-merchant-promises",
+      "mesopotamian-trade-copper-quality-and-trust"
     ]
   }
 ]
