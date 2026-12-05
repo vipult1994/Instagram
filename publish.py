@@ -162,7 +162,7 @@ font_serif = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 ACCENT = (230, 178, 86)
 INK = (247, 241, 228)
 PALE = (220, 214, 201)
-LABELS = ["THE HOOK", "THE BACKSTORY", "THE TURNING POINT", "THE EVIDENCE", "WHY IT MATTERS", "YOUR TURN"]
+LABELS = ["THE OPENING HOOK", "THE FIRST CLUE", "THE TWIST", "WHAT THE EVIDENCE SAYS", "WHY IT MATTERS", "YOUR TAKE"]
 
 
 def get_font(size, bold=False, serif=False):
@@ -196,8 +196,18 @@ def allowed_license(name):
 
 
 def commons_artwork(query, excluded_titles=None):
-    """Fetch one Commons file (exact File: title) or find a reusable image by search."""
+    """Fetch a licensed Commons image and reject document thumbnails or unrelated titles."""
     excluded_titles = excluded_titles or set()
+    stop_words = {
+        "the", "and", "for", "with", "from", "into", "that", "this", "ancient",
+        "painting", "sculpture", "artifact", "artefact", "image", "illustration",
+        "photo", "photograph", "view", "scene", "museum", "history", "historical",
+        "mythology", "civilization", "civilisation", "ruins", "statue"
+    }
+    query_tokens = {
+        word for word in re.findall(r"[a-z0-9]+", query.lower())
+        if len(word) > 2 and word not in stop_words
+    }
     try:
         if query.startswith("File:"):
             titles = [query]
@@ -228,11 +238,32 @@ def commons_artwork(query, excluded_titles=None):
         )
         metadata_response.raise_for_status()
         pages = metadata_response.json().get("query", {}).get("pages", {})
-        candidates = sorted(
-            pages.values(),
-            key=lambda page: titles.index(page.get("title")) if page.get("title") in titles else len(titles)
-        )
-        for page in candidates:
+        ranked_candidates = []
+        for page in pages.values():
+            title = page.get("title", "")
+            suffix = Path(title).suffix.lower()
+            if suffix in {".pdf", ".djvu", ".mp3", ".mp4", ".webm", ".ogg"}:
+                print(f"Skipping {title}: document or media file is not a suitable carousel image")
+                continue
+
+            title_words = set(re.findall(r"[a-z0-9]+", title.lower()))
+            relevance = 0
+            for token in query_tokens:
+                if token in title_words:
+                    relevance += 4
+                elif any(
+                    len(word) >= 5 and (token in word or word in token)
+                    for word in title_words
+                ):
+                    relevance += 1
+            if query_tokens and relevance == 0:
+                print(f"Skipping {title}: filename does not match search subject {query!r}")
+                continue
+            original_order = titles.index(title) if title in titles else len(titles)
+            ranked_candidates.append((relevance, -original_order, page))
+
+        ranked_candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+        for relevance, _, page in ranked_candidates:
             info_list = page.get("imageinfo", [])
             if not info_list:
                 continue
@@ -254,6 +285,7 @@ def commons_artwork(query, excluded_titles=None):
             image = ImageOps.exif_transpose(Image.open(__import__("io").BytesIO(image_response.content))).convert("RGB")
             artist = clean_meta(meta.get("Artist")) or clean_meta(meta.get("Credit")) or "Author not stated"
             page_url = info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/" + quote(page.get("title", "").replace(" ", "_")))
+            print(f"Selected relevant Commons image {page.get('title')} (match score {relevance})")
             return {
                 "image": image,
                 "title": page.get("title", "").replace("File:", ""),
@@ -350,34 +382,37 @@ def render_slide(index, story, slide, artwork, credit):
               anchor="ra", stroke_width=1, stroke_fill=(0, 0, 0, 150))
     draw.line((64, 105, 240, 105), fill=(*ACCENT, 230), width=4)
 
-    # Six distinct compositions within one visual system.
+    # Story-specific chapter labels make every carousel feel like a deliberate narrative.
+    labels = story.get("slide_labels", LABELS)
+    label_text = str(labels[index - 1] if len(labels) >= index else LABELS[index - 1]).upper()
+    label_y = {1: 770, 2: 735, 3: 765, 4: 720, 5: 730, 6: 735}[index]
+    label_font = get_font(18, bold=True)
+    label_width = draw.textbbox((0, 0), label_text, font=label_font)[2] + 44
+    label_width = min(max(label_width, 170), 570)
+    draw.rounded_rectangle(
+        (62, label_y, 62 + label_width, label_y + 48),
+        radius=20, fill=(173, 105, 42, 225)
+    )
+    draw.text(
+        (62 + label_width // 2, label_y + 24), label_text,
+        font=label_font, fill=INK, anchor="mm"
+    )
+
+    # Keep a generous image-first layout, with space for the heading and short copy.
     if index == 1:
-        draw.rounded_rectangle((62, 770, 350, 818), radius=20, fill=(173, 105, 42, 225))
-        draw.text((206, 794), "THE ANCIENT MYTH", font=get_font(18, bold=True), fill=INK, anchor="mm")
         title_y, body_y, title_width = 850, 1085, 940
     elif index == 2:
-        draw.rounded_rectangle((62, 735, 292, 783), radius=20, fill=(173, 105, 42, 225))
-        draw.text((177, 759), "THE SEARCH", font=get_font(18, bold=True), fill=INK, anchor="mm")
         title_y, body_y, title_width = 815, 1030, 900
     elif index == 3:
-        # Oversized chapter number acts as a visual motif without hiding the artefact.
         draw.text((1010, 560), "03", font=get_font(270, bold=True, serif=True),
                   fill=(255, 255, 255, 65), anchor="ra",
                   stroke_width=2, stroke_fill=(0, 0, 0, 40))
-        draw.rounded_rectangle((62, 765, 340, 813), radius=20, fill=(173, 105, 42, 225))
-        draw.text((201, 789), "THE TURNING POINT", font=get_font(17, bold=True), fill=INK, anchor="mm")
         title_y, body_y, title_width = 850, 1075, 920
     elif index == 4:
-        draw.rounded_rectangle((62, 720, 286, 768), radius=20, fill=(173, 105, 42, 225))
-        draw.text((174, 744), "THE EVIDENCE", font=get_font(18, bold=True), fill=INK, anchor="mm")
         title_y, body_y, title_width = 805, 1025, 900
     elif index == 5:
-        draw.rounded_rectangle((62, 730, 390, 778), radius=20, fill=(173, 105, 42, 225))
-        draw.text((226, 754), "WHY IT STILL MATTERS", font=get_font(17, bold=True), fill=INK, anchor="mm")
         title_y, body_y, title_width = 820, 1050, 900
     else:
-        draw.rounded_rectangle((62, 735, 282, 783), radius=20, fill=(173, 105, 42, 225))
-        draw.text((172, 759), "YOUR TURN", font=get_font(18, bold=True), fill=INK, anchor="mm")
         title_y, body_y, title_width = 820, 1060, 900
 
     heading_font, heading_lines = fit_heading(draw, heading.upper(), title_width, max_lines=2)
@@ -414,7 +449,8 @@ def render_slide(index, story, slide, artwork, credit):
         credit_font = get_font(credit_font.size - 1, bold=True)
     draw.text((64, 1300), credit_text[:130], font=credit_font, fill=(255, 255, 255, 220),
               stroke_width=1, stroke_fill=(0, 0, 0, 140))
-    draw.text((1010, 1300), "SAVE • SHARE", font=get_font(16, bold=True), fill=ACCENT,
+    footer_text = "SWIPE →" if index == 1 else ("TELL US ↓" if index == 6 else "SAVE • SHARE")
+    draw.text((1010, 1300), footer_text, font=get_font(16, bold=True), fill=ACCENT,
               anchor="ra", stroke_width=1, stroke_fill=(0, 0, 0, 120))
     return canvas.convert("RGB")
 
