@@ -5,7 +5,8 @@
     "alexandria-library",
     "indus-seals",
     "stoic-control",
-    "roman-concrete"
+    "roman-concrete",
+    "animal-octopus-three-hearts"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -31,7 +32,11 @@
     "roman-concrete-pozzolana-volcanic-ash-lime",
     "roman-marine-concrete-seawater-mineral-reactions",
     "roman-concrete-mixes-vary-by-place-and-use",
-    "roman-techniques-modern-materials-research"
+    "roman-techniques-modern-materials-research",
+    "octopus-three-heart-circulatory-system",
+    "octopus-blue-blood-hemocyanin-copper",
+    "octopus-neurons-distributed-in-arms",
+    "octopus-arms-local-sensory-control"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -39,7 +44,8 @@
     "e13680ae2f2fc890a8444ac0ef91c23b3a151598af4a9815de2cd003f5123bb1",
     "b5e88cd7b656529a6903497d245c58b1633240121903053ed4d6456d8e4fbf34",
     "0b3ba5420c6e493698f3c804f9aef9a7459f87e38d784f618af95e33d5949d2b",
-    "fb41353e51f86cf8e665df1ca7c8bde3240c4f91a6e5ccafcb38c197fd793a38"
+    "fb41353e51f86cf8e665df1ca7c8bde3240c4f91a6e5ccafcb38c197fd793a38",
+    "7e2694c479fd58ae1a850be27dd421d5a14cb12cd295577ccedc779b526f78cc"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -76,25 +82,31 @@
     "The Harbour Temple, Xanten, Germany (8178226026).jpg",
     "Kibyra East Roman bath 9924.jpg",
     "Ancient Roman architecture in Ostia Antica (2).jpg",
-    "Roman Masonry - geograph.org.uk - 7194243.jpg"
+    "Roman Masonry - geograph.org.uk - 7194243.jpg",
+    "Octopus vulgaris Merculiano.jpg",
+    "Three-quarters octopus (2449598607).jpg",
+    "Octopus Arm Trabeculae.png",
+    "Camouflage octopus.jpg",
+    "29-tsukiji-octopus - Flickr - avlxyz.jpg",
+    "Self portrait as an octopus.jpg"
   ],
   "last_published": {
     "date": "2026-12-05",
-    "time": "1730",
-    "published_at": "2026-12-05T17:30:42.352730+00:00",
-    "story_id": "roman-concrete",
-    "title": "Did Ancient Roman Concrete Have a Built-In Repair Trick?",
-    "caption": "Could an ancient building material help repair its own cracks?\n\nA 2023 study proposed that lime-rich fragments in some Roman concrete can help fill cracks when water reaches them. A Roman-inspired modern mix also sealed induced cracks in experiments.\n\nThe important caveat: this doesn't mean every Roman wall was self-healing. The real story is more interesting than the myth. Which ancient technology should we investigate next?",
+    "time": "2329",
+    "published_at": "2026-12-05T23:29:14.255560+00:00",
+    "story_id": "animal-octopus-three-hearts",
+    "title": "The Octopus Has Three Hearts\u2014and Blue Blood",
+    "caption": "If an octopus were invented for a science-fiction film, people might say it was too unrealistic.\n\nIt has three hearts, copper-based blue blood and a nervous system with a huge number of neurons in its arms. Those arms can sense and respond to their surroundings in surprisingly independent ways.\n\nWhich fact surprised you most? \ud83d\udc19",
     "hashtags": [
-      "#RomanConcrete",
-      "#AncientEngineering",
-      "#MaterialsScience",
-      "#ForgottenKnowledge",
+      "#Octopus",
+      "#OceanFacts",
+      "#AnimalFacts",
+      "#UnderwaterWorld",
       "#LiveLightLegends"
     ],
-    "source_note": "Seymour et al., Science Advances 9 (2023), doi:10.1126/sciadv.add1602. The paper proposes a lime-clast crack-filling mechanism and demonstrates a Roman-inspired modern mix; it does not establish that all Roman concrete self-healed.",
-    "media_folder": "media/2026-12-05/1730-47548222178-roman-concrete",
-    "instagram_media_id": "18124595500948795"
+    "source_note": "Animal fact sources: Smithsonian Ocean, Cephalopods: Octopus, Squid, Cuttlefish, and Nautilus; National Geographic, Animals 101: Octopuses.",
+    "media_folder": "media/2026-12-05/2329-47582658455-animal-octopus-three-hearts",
+    "instagram_media_id": "17949168720369973"
   },
   "published_history": [
     {
@@ -204,6 +216,24 @@
       "source_note": "Seymour et al., Science Advances 9 (2023), doi:10.1126/sciadv.add1602. The paper proposes a lime-clast crack-filling mechanism and demonstrates a Roman-inspired modern mix; it does not establish that all Roman concrete self-healed.",
       "media_folder": "media/2026-12-05/1730-47548222178-roman-concrete",
       "instagram_media_id": "18124595500948795"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "2329",
+      "published_at": "2026-12-05T23:29:14.255560+00:00",
+      "story_id": "animal-octopus-three-hearts",
+      "title": "The Octopus Has Three Hearts\u2014and Blue Blood",
+      "caption": "If an octopus were invented for a science-fiction film, people might say it was too unrealistic.\n\nIt has three hearts, copper-based blue blood and a nervous system with a huge number of neurons in its arms. Those arms can sense and respond to their surroundings in surprisingly independent ways.\n\nWhich fact surprised you most? \ud83d\udc19",
+      "hashtags": [
+        "#Octopus",
+        "#OceanFacts",
+        "#AnimalFacts",
+        "#UnderwaterWorld",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: Smithsonian Ocean, Cephalopods: Octopus, Squid, Cuttlefish, and Nautilus; National Geographic, Animals 101: Octopuses.",
+      "media_folder": "media/2026-12-05/2329-47582658455-animal-octopus-three-hearts",
+      "instagram_media_id": "17949168720369973"
     }
   ]
 }
