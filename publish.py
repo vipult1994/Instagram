@@ -338,13 +338,14 @@ def wrap_lines(draw, text, font, max_width):
 
 
 def fit_heading(draw, heading, max_width, max_lines=2):
-    # Larger type is the default; step down only when a long heading needs it.
-    for size in (78, 74, 70, 66, 62, 58, 54, 50):
+    # Keep headlines elegant and compact; readability comes from contrast and spacing,
+    # not oversized type.
+    for size in (58, 56, 54, 52, 50, 48, 46, 44):
         fnt = get_font(size, bold=True, serif=True)
         lines = wrap_lines(draw, heading, fnt, max_width)
         if len(lines) <= max_lines and all(draw.textbbox((0, 0), line, font=fnt)[2] <= max_width for line in lines):
             return fnt, lines
-    fnt = get_font(48, bold=True, serif=True)
+    fnt = get_font(44, bold=True, serif=True)
     return fnt, wrap_lines(draw, heading, fnt, max_width)[:max_lines]
 
 
@@ -383,59 +384,57 @@ def render_slide(index, story, slide, artwork, credit):
               anchor="ra", stroke_width=1, stroke_fill=(0, 0, 0, 150))
     draw.line((64, 105, 240, 105), fill=(*ACCENT, 230), width=4)
 
-    # A consistent dark, translucent reading panel protects text from busy or bright photos.
-    # The photo remains visible above and subtly through the panel, but text never relies on
-    # image colours or a shadow alone for contrast.
+    # A clean, consistent reading surface separates copy from busy photography.
+    # This fixes contrast without making the headline oversized.
     panel_top, panel_bottom = 680, 1230
     draw.rounded_rectangle(
         (38, panel_top, 1042, panel_bottom),
-        radius=34,
-        fill=(4, 9, 17, 218),
-        outline=(*ACCENT, 190),
+        radius=30,
+        fill=(5, 10, 18, 226),
+        outline=(*ACCENT, 170),
         width=2,
     )
 
     labels = story.get("slide_labels", LABELS)
     label_text = str(labels[index - 1] if len(labels) >= index else LABELS[index - 1]).upper()
-    label_font = get_font(22, bold=True)
-    label_width = draw.textbbox((0, 0), label_text, font=label_font)[2] + 48
-    label_width = min(max(label_width, 190), 650)
+    label_font = get_font(18, bold=True)
+    label_width = draw.textbbox((0, 0), label_text, font=label_font)[2] + 42
+    label_width = min(max(label_width, 175), 620)
     draw.rounded_rectangle(
-        (64, 718, 64 + label_width, 772),
-        radius=22,
+        (64, 716, 64 + label_width, 762),
+        radius=18,
         fill=(173, 105, 42, 255),
     )
     draw.text(
-        (64 + label_width // 2, 745), label_text,
+        (64 + label_width // 2, 739), label_text,
         font=label_font, fill=(255, 255, 255, 255), anchor="mm"
     )
 
-    # Large headline and generous line spacing; body copy is also substantially larger.
+    # Balanced headline size, with a clear gap before the supporting explanation.
     title_width = 910
     heading_font, heading_lines = fit_heading(draw, heading.upper(), title_width, max_lines=2)
-    y = 800
+    y = 790
     for line in heading_lines:
         draw.text(
             (64, y), line, font=heading_font, fill=(255, 255, 255, 255),
             stroke_width=0,
         )
-        y += int(heading_font.size * 1.14)
+        y += int(heading_font.size * 1.16)
 
-    body_font = get_font(38, bold=False)
+    body_font = get_font(34, bold=False)
     body_lines = wrap_lines(draw, body, body_font, title_width)
-    body_y = max(990, y + 22)
+    body_y = max(965, y + 20)
     while (
-        (len(body_lines) > 5 or body_y + len(body_lines) * int(body_font.size * 1.28) > 1210)
+        (len(body_lines) > 5 or body_y + len(body_lines) * int(body_font.size * 1.25) > 1210)
         and body_font.size > 28
     ):
         body_font = get_font(body_font.size - 2)
         body_lines = wrap_lines(draw, body, body_font, title_width)
-    if len(body_lines) > 5 or body_y + len(body_lines) * int(body_font.size * 1.28) > 1210:
-        # Keep every word: use a smaller size rather than silently clipping copy.
+    if len(body_lines) > 5 or body_y + len(body_lines) * int(body_font.size * 1.25) > 1210:
         body_font = get_font(26, bold=False)
         body_lines = wrap_lines(draw, body, body_font, title_width)
     y = body_y
-    line_height = int(body_font.size * 1.28)
+    line_height = int(body_font.size * 1.25)
     for line in body_lines:
         draw.text(
             (64, y), line, font=body_font, fill=(255, 255, 255, 255),
