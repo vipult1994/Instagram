@@ -423,14 +423,18 @@ def render_slide(index, story, slide, artwork, credit):
 
     body_font = get_font(38, bold=False)
     body_lines = wrap_lines(draw, body, body_font, title_width)
-    while len(body_lines) > 5 and body_font.size > 28:
+    body_y = max(990, y + 22)
+    while (
+        (len(body_lines) > 5 or body_y + len(body_lines) * int(body_font.size * 1.28) > 1210)
+        and body_font.size > 28
+    ):
         body_font = get_font(body_font.size - 2)
         body_lines = wrap_lines(draw, body, body_font, title_width)
-    if len(body_lines) > 5:
-        # Keep every word: use a smaller readable size rather than silently clipping copy.
+    if len(body_lines) > 5 or body_y + len(body_lines) * int(body_font.size * 1.28) > 1210:
+        # Keep every word: use a smaller size rather than silently clipping copy.
         body_font = get_font(26, bold=False)
         body_lines = wrap_lines(draw, body, body_font, title_width)
-    y = max(990, y + 22)
+    y = body_y
     line_height = int(body_font.size * 1.28)
     for line in body_lines:
         draw.text(
