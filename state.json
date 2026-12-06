@@ -6,7 +6,8 @@
     "indus-seals",
     "stoic-control",
     "roman-concrete",
-    "animal-octopus-three-hearts"
+    "animal-octopus-three-hearts",
+    "animal-hummingbird-backwards-flight"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -36,7 +37,11 @@
     "octopus-three-heart-circulatory-system",
     "octopus-blue-blood-hemocyanin-copper",
     "octopus-neurons-distributed-in-arms",
-    "octopus-arms-local-sensory-control"
+    "octopus-arms-local-sensory-control",
+    "hummingbirds-only-birds-backwards-flight",
+    "hummingbird-wing-rotation-flight-mechanics",
+    "hummingbird-hovering-feeding-flight",
+    "hummingbird-torpor-energy-conservation"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -45,7 +50,8 @@
     "b5e88cd7b656529a6903497d245c58b1633240121903053ed4d6456d8e4fbf34",
     "0b3ba5420c6e493698f3c804f9aef9a7459f87e38d784f618af95e33d5949d2b",
     "fb41353e51f86cf8e665df1ca7c8bde3240c4f91a6e5ccafcb38c197fd793a38",
-    "7e2694c479fd58ae1a850be27dd421d5a14cb12cd295577ccedc779b526f78cc"
+    "7e2694c479fd58ae1a850be27dd421d5a14cb12cd295577ccedc779b526f78cc",
+    "47184f0c2b2d99fbd089184e67fa179d0f6bce0123800bf202bcbdb449b706ca"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -88,25 +94,31 @@
     "Octopus Arm Trabeculae.png",
     "Camouflage octopus.jpg",
     "29-tsukiji-octopus - Flickr - avlxyz.jpg",
-    "Self portrait as an octopus.jpg"
+    "Self portrait as an octopus.jpg",
+    "Ruby-Throated hummingbird on red flower.jpg",
+    "Anna's hummingbird (41124).jpg",
+    "Hummingbird in flight (Unsplash).jpg",
+    "Hummingbird Hawk Moth (122460971).jpeg",
+    "Martin Johnson Heade - Hummingbird Perched on the Orchid Plant.jpg",
+    "African hummingbird moth - Macroglossum trochilus flying, from the front, very hard to photograph (5649085005).jpg"
   ],
   "last_published": {
-    "date": "2026-12-05",
-    "time": "2329",
-    "published_at": "2026-12-05T23:29:14.255560+00:00",
-    "story_id": "animal-octopus-three-hearts",
-    "title": "The Octopus Has Three Hearts\u2014and Blue Blood",
-    "caption": "If an octopus were invented for a science-fiction film, people might say it was too unrealistic.\n\nIt has three hearts, copper-based blue blood and a nervous system with a huge number of neurons in its arms. Those arms can sense and respond to their surroundings in surprisingly independent ways.\n\nWhich fact surprised you most? \ud83d\udc19",
+    "date": "2026-12-06",
+    "time": "0418",
+    "published_at": "2026-12-06T04:18:54.240963+00:00",
+    "story_id": "animal-hummingbird-backwards-flight",
+    "title": "The Tiny Bird That Can Fly Backwards",
+    "caption": "A bird that can fly backwards sounds impossible\u2014until you meet a hummingbird.\n\nThese tiny fliers can hover in front of a flower and then reverse away. Their wing mechanics give them flight control that other birds simply don't have.\n\nIf you could borrow one hummingbird ability for a day, would you choose hovering or backwards flight? \ud83c\udf3a",
     "hashtags": [
-      "#Octopus",
-      "#OceanFacts",
-      "#AnimalFacts",
-      "#UnderwaterWorld",
+      "#Hummingbird",
+      "#BirdFacts",
+      "#BirdsOfTheWorld",
+      "#NatureIsAmazing",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: Smithsonian Ocean, Cephalopods: Octopus, Squid, Cuttlefish, and Nautilus; National Geographic, Animals 101: Octopuses.",
-    "media_folder": "media/2026-12-05/2329-47582658455-animal-octopus-three-hearts",
-    "instagram_media_id": "17949168720369973"
+    "source_note": "Animal fact sources: UC Davis Hummingbird Health and Conservation Program, Interesting Facts on Hummingbirds; BBC Earth, Hummingbird Facts.",
+    "media_folder": "media/2026-12-06/0418-47607569952-animal-hummingbird-backwards-flight",
+    "instagram_media_id": "17977217694189306"
   },
   "published_history": [
     {
@@ -234,6 +246,24 @@
       "source_note": "Animal fact sources: Smithsonian Ocean, Cephalopods: Octopus, Squid, Cuttlefish, and Nautilus; National Geographic, Animals 101: Octopuses.",
       "media_folder": "media/2026-12-05/2329-47582658455-animal-octopus-three-hearts",
       "instagram_media_id": "17949168720369973"
+    },
+    {
+      "date": "2026-12-06",
+      "time": "0418",
+      "published_at": "2026-12-06T04:18:54.240963+00:00",
+      "story_id": "animal-hummingbird-backwards-flight",
+      "title": "The Tiny Bird That Can Fly Backwards",
+      "caption": "A bird that can fly backwards sounds impossible\u2014until you meet a hummingbird.\n\nThese tiny fliers can hover in front of a flower and then reverse away. Their wing mechanics give them flight control that other birds simply don't have.\n\nIf you could borrow one hummingbird ability for a day, would you choose hovering or backwards flight? \ud83c\udf3a",
+      "hashtags": [
+        "#Hummingbird",
+        "#BirdFacts",
+        "#BirdsOfTheWorld",
+        "#NatureIsAmazing",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: UC Davis Hummingbird Health and Conservation Program, Interesting Facts on Hummingbirds; BBC Earth, Hummingbird Facts.",
+      "media_folder": "media/2026-12-06/0418-47607569952-animal-hummingbird-backwards-flight",
+      "instagram_media_id": "17977217694189306"
     }
   ]
 }
