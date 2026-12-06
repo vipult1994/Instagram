@@ -338,19 +338,20 @@ def wrap_lines(draw, text, font, max_width):
 
 
 def fit_heading(draw, heading, max_width, max_lines=2):
-    for size in (68, 64, 60, 56, 52, 48, 44):
+    # Larger type is the default; step down only when a long heading needs it.
+    for size in (78, 74, 70, 66, 62, 58, 54, 50):
         fnt = get_font(size, bold=True, serif=True)
         lines = wrap_lines(draw, heading, fnt, max_width)
         if len(lines) <= max_lines and all(draw.textbbox((0, 0), line, font=fnt)[2] <= max_width for line in lines):
             return fnt, lines
-    fnt = get_font(46, bold=True, serif=True)
+    fnt = get_font(48, bold=True, serif=True)
     return fnt, wrap_lines(draw, heading, fnt, max_width)[:max_lines]
 
 
 def render_slide(index, story, slide, artwork, credit):
     heading, body = slide[0], slide[1]
     if not artwork:
-        raise RuntimeError(f"Slide {index} has no verified historical artwork. Refusing to publish a text-only/fallback slide.")
+        raise RuntimeError(f"Slide {index} has no verified animal/wildlife image. Refusing to publish a text-only/fallback slide.")
 
     # Artwork occupies the complete canvas. Keep it visible and do not bury it
     # beneath a large opaque text card.
@@ -382,59 +383,67 @@ def render_slide(index, story, slide, artwork, credit):
               anchor="ra", stroke_width=1, stroke_fill=(0, 0, 0, 150))
     draw.line((64, 105, 240, 105), fill=(*ACCENT, 230), width=4)
 
-    # Story-specific chapter labels make every carousel feel like a deliberate narrative.
+    # A consistent dark, translucent reading panel protects text from busy or bright photos.
+    # The photo remains visible above and subtly through the panel, but text never relies on
+    # image colours or a shadow alone for contrast.
+    panel_top, panel_bottom = 680, 1230
+    draw.rounded_rectangle(
+        (38, panel_top, 1042, panel_bottom),
+        radius=34,
+        fill=(4, 9, 17, 218),
+        outline=(*ACCENT, 190),
+        width=2,
+    )
+
     labels = story.get("slide_labels", LABELS)
     label_text = str(labels[index - 1] if len(labels) >= index else LABELS[index - 1]).upper()
-    label_y = {1: 770, 2: 735, 3: 765, 4: 720, 5: 730, 6: 735}[index]
-    label_font = get_font(18, bold=True)
-    label_width = draw.textbbox((0, 0), label_text, font=label_font)[2] + 44
-    label_width = min(max(label_width, 170), 570)
+    label_font = get_font(22, bold=True)
+    label_width = draw.textbbox((0, 0), label_text, font=label_font)[2] + 48
+    label_width = min(max(label_width, 190), 650)
     draw.rounded_rectangle(
-        (62, label_y, 62 + label_width, label_y + 48),
-        radius=20, fill=(173, 105, 42, 225)
+        (64, 718, 64 + label_width, 772),
+        radius=22,
+        fill=(173, 105, 42, 255),
     )
     draw.text(
-        (62 + label_width // 2, label_y + 24), label_text,
-        font=label_font, fill=INK, anchor="mm"
+        (64 + label_width // 2, 745), label_text,
+        font=label_font, fill=(255, 255, 255, 255), anchor="mm"
     )
 
-    # Keep a generous image-first layout, with space for the heading and short copy.
-    if index == 1:
-        title_y, body_y, title_width = 850, 1085, 940
-    elif index == 2:
-        title_y, body_y, title_width = 815, 1030, 900
-    elif index == 3:
-        draw.text((1010, 560), "03", font=get_font(270, bold=True, serif=True),
-                  fill=(255, 255, 255, 65), anchor="ra",
-                  stroke_width=2, stroke_fill=(0, 0, 0, 40))
-        title_y, body_y, title_width = 850, 1075, 920
-    elif index == 4:
-        title_y, body_y, title_width = 805, 1025, 900
-    elif index == 5:
-        title_y, body_y, title_width = 820, 1050, 900
-    else:
-        title_y, body_y, title_width = 820, 1060, 900
-
+    # Large headline and generous line spacing; body copy is also substantially larger.
+    title_width = 910
     heading_font, heading_lines = fit_heading(draw, heading.upper(), title_width, max_lines=2)
-    y = title_y
+    y = 800
     for line in heading_lines:
-        draw.text((62, y), line, font=heading_font, fill=INK,
-                  stroke_width=2, stroke_fill=(0, 0, 0, 135))
-        y += int(heading_font.size * 1.18)
+        draw.text(
+            (64, y), line, font=heading_font, fill=(255, 255, 255, 255),
+            stroke_width=0,
+        )
+        y += int(heading_font.size * 1.14)
 
-    body_font = get_font(30, bold=False)
+    body_font = get_font(38, bold=False)
     body_lines = wrap_lines(draw, body, body_font, title_width)
-    while len(body_lines) > 3 and body_font.size > 24:
+    while len(body_lines) > 5 and body_font.size > 28:
         body_font = get_font(body_font.size - 2)
         body_lines = wrap_lines(draw, body, body_font, title_width)
-    if len(body_lines) > 3:
-        body_lines = body_lines[:3]
-        body_lines[-1] = body_lines[-1].rstrip(" .") + "…"
-    y = max(body_y, y + 12)
+    if len(body_lines) > 5:
+        # Keep every word: use a smaller readable size rather than silently clipping copy.
+        body_font = get_font(26, bold=False)
+        body_lines = wrap_lines(draw, body, body_font, title_width)
+    y = max(990, y + 22)
+    line_height = int(body_font.size * 1.28)
     for line in body_lines:
-        draw.text((64, y), line, font=body_font, fill=(250, 246, 237, 250),
-                  stroke_width=1, stroke_fill=(0, 0, 0, 135))
-        y += int(body_font.size * 1.32)
+        draw.text(
+            (64, y), line, font=body_font, fill=(255, 255, 255, 255),
+            stroke_width=0,
+        )
+        y += line_height
+
+    if y > 1210:
+        raise ValueError(
+            f"Slide {index} text does not fit the readable text panel ({y}px). "
+            "Shorten the slide copy before publishing."
+        )
 
     # Gold progress marks, not a boxed card.
     for i in range(6):
@@ -455,7 +464,7 @@ def render_slide(index, story, slide, artwork, credit):
     return canvas.convert("RGB")
 
 
-# Obtain six distinct, correctly licensed historical images, one per slide.
+# Obtain six distinct, correctly licensed animal/wildlife images, one per slide.
 image_queries = story.get("image_queries", [])
 artworks = []
 credits = []
