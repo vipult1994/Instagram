@@ -8,7 +8,8 @@
     "roman-concrete",
     "animal-octopus-three-hearts",
     "animal-hummingbird-backwards-flight",
-    "animal-honeybee-dance-map"
+    "animal-honeybee-dance-map",
+    "animal-crows-remember-faces"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -46,7 +47,11 @@
     "honeybee-waggle-dance-food-source-information",
     "honeybee-dance-angle-sun-direction",
     "honeybee-waggle-run-duration-distance",
-    "honeybee-foragers-recruit-hive-mates"
+    "honeybee-foragers-recruit-hive-mates",
+    "crow-recognizes-familiar-human-faces",
+    "crow-learns-threatening-and-caring-face-associations",
+    "crow-face-memory-years-after-encounter",
+    "crow-brain-processes-familiar-human-faces"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -57,7 +62,8 @@
     "fb41353e51f86cf8e665df1ca7c8bde3240c4f91a6e5ccafcb38c197fd793a38",
     "7e2694c479fd58ae1a850be27dd421d5a14cb12cd295577ccedc779b526f78cc",
     "47184f0c2b2d99fbd089184e67fa179d0f6bce0123800bf202bcbdb449b706ca",
-    "9c71ba3400d20fe8362cab6bea635bb70c8c5a5e43f060aa5bbda4fb9360a732"
+    "9c71ba3400d20fe8362cab6bea635bb70c8c5a5e43f060aa5bbda4fb9360a732",
+    "d5e246f408afc5c74ba9dfa5988fc6f999e2ce8993f4d1e35d2d4fa3302d538c"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -112,25 +118,31 @@
     "Honey Bees (59751).jpg",
     "CSIRO ScienceImage 7077 European honeybees Apis mellifera in a hive.jpg",
     "Honeybee flying in a patch of flowers.jpg",
-    "Honeybee Colony in the Wild.jpg"
+    "Honeybee Colony in the Wild.jpg",
+    "American crow (Corvus brachyrhynchos caurinus) in flight Quatsino.jpg",
+    "Crow Nest Junction looking East.jpg",
+    "Japanese - Kozuka with a Crow and Heron in a Willow Tree - Walters 51848.jpg",
+    "Pied Crow in Queen Elizabeth National Park.jpg",
+    "Torresian crow and willy wagtail 7th Brigade Park Chermside P1010686.jpg",
+    "Sky Glider.jpg"
   ],
   "last_published": {
     "date": "2026-12-06",
-    "time": "1357",
-    "published_at": "2026-12-06T13:57:44.392678+00:00",
-    "story_id": "animal-honeybee-dance-map",
-    "title": "Honeybees Give Directions by Dancing",
-    "caption": "Imagine finding a brilliant caf\u00e9, then returning home and dancing out a map so your friends can find it.\n\nThat's the basic idea behind the honeybee waggle dance. Its angle communicates direction relative to the Sun, while the duration of the waggle run helps indicate distance.\n\nNature has built a navigation system on a dance floor. \ud83d\udc1d",
+    "time": "2204",
+    "published_at": "2026-12-06T22:04:56.353971+00:00",
+    "story_id": "animal-crows-remember-faces",
+    "title": "Crows Can Remember a Human Face for Years",
+    "caption": "That crow watching you from a lamp post might be more observant than you realise.\n\nResearch from the University of Washington found that crows can learn to recognise particular human faces and remember them for years. In the study, the birds responded differently to faces associated with a threatening or caring experience.\n\nWould you rather have a crow remember you as a friend\u2014or an enemy? \ud83d\udc26\u200d\u2b1b",
     "hashtags": [
-      "#HoneyBees",
-      "#BeeFacts",
-      "#InsectFacts",
-      "#NatureCommunication",
+      "#CrowFacts",
+      "#BirdIntelligence",
+      "#BirdFacts",
+      "#WildlifeWonder",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: NC State Extension, The Honey Bee Dance Language; Riley et al., Nature (2005), The flight paths of honeybees recruited by the waggle dance.",
-    "media_folder": "media/2026-12-06/1357-47657978495-animal-honeybee-dance-map",
-    "instagram_media_id": "17959607373034828"
+    "source_note": "Animal fact sources: Marzluff et al., Proceedings of the National Academy of Sciences (2012), Brain imaging reveals neuronal circuitry underlying the crow's perception of human faces.",
+    "media_folder": "media/2026-12-06/2204-47707823711-animal-crows-remember-faces",
+    "instagram_media_id": "18110381666340837"
   },
   "published_history": [
     {
@@ -294,6 +306,24 @@
       "source_note": "Animal fact sources: NC State Extension, The Honey Bee Dance Language; Riley et al., Nature (2005), The flight paths of honeybees recruited by the waggle dance.",
       "media_folder": "media/2026-12-06/1357-47657978495-animal-honeybee-dance-map",
       "instagram_media_id": "17959607373034828"
+    },
+    {
+      "date": "2026-12-06",
+      "time": "2204",
+      "published_at": "2026-12-06T22:04:56.353971+00:00",
+      "story_id": "animal-crows-remember-faces",
+      "title": "Crows Can Remember a Human Face for Years",
+      "caption": "That crow watching you from a lamp post might be more observant than you realise.\n\nResearch from the University of Washington found that crows can learn to recognise particular human faces and remember them for years. In the study, the birds responded differently to faces associated with a threatening or caring experience.\n\nWould you rather have a crow remember you as a friend\u2014or an enemy? \ud83d\udc26\u200d\u2b1b",
+      "hashtags": [
+        "#CrowFacts",
+        "#BirdIntelligence",
+        "#BirdFacts",
+        "#WildlifeWonder",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: Marzluff et al., Proceedings of the National Academy of Sciences (2012), Brain imaging reveals neuronal circuitry underlying the crow's perception of human faces.",
+      "media_folder": "media/2026-12-06/2204-47707823711-animal-crows-remember-faces",
+      "instagram_media_id": "18110381666340837"
     }
   ]
 }
