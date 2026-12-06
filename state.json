@@ -7,7 +7,8 @@
     "stoic-control",
     "roman-concrete",
     "animal-octopus-three-hearts",
-    "animal-hummingbird-backwards-flight"
+    "animal-hummingbird-backwards-flight",
+    "animal-honeybee-dance-map"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -41,7 +42,11 @@
     "hummingbirds-only-birds-backwards-flight",
     "hummingbird-wing-rotation-flight-mechanics",
     "hummingbird-hovering-feeding-flight",
-    "hummingbird-torpor-energy-conservation"
+    "hummingbird-torpor-energy-conservation",
+    "honeybee-waggle-dance-food-source-information",
+    "honeybee-dance-angle-sun-direction",
+    "honeybee-waggle-run-duration-distance",
+    "honeybee-foragers-recruit-hive-mates"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -51,7 +56,8 @@
     "0b3ba5420c6e493698f3c804f9aef9a7459f87e38d784f618af95e33d5949d2b",
     "fb41353e51f86cf8e665df1ca7c8bde3240c4f91a6e5ccafcb38c197fd793a38",
     "7e2694c479fd58ae1a850be27dd421d5a14cb12cd295577ccedc779b526f78cc",
-    "47184f0c2b2d99fbd089184e67fa179d0f6bce0123800bf202bcbdb449b706ca"
+    "47184f0c2b2d99fbd089184e67fa179d0f6bce0123800bf202bcbdb449b706ca",
+    "9c71ba3400d20fe8362cab6bea635bb70c8c5a5e43f060aa5bbda4fb9360a732"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -100,25 +106,31 @@
     "Hummingbird in flight (Unsplash).jpg",
     "Hummingbird Hawk Moth (122460971).jpeg",
     "Martin Johnson Heade - Hummingbird Perched on the Orchid Plant.jpg",
-    "African hummingbird moth - Macroglossum trochilus flying, from the front, very hard to photograph (5649085005).jpg"
+    "African hummingbird moth - Macroglossum trochilus flying, from the front, very hard to photograph (5649085005).jpg",
+    "European honey bee extracts nectar.jpg",
+    "Close-up Honeybee (Apis mellifera).jpg",
+    "Honey Bees (59751).jpg",
+    "CSIRO ScienceImage 7077 European honeybees Apis mellifera in a hive.jpg",
+    "Honeybee flying in a patch of flowers.jpg",
+    "Honeybee Colony in the Wild.jpg"
   ],
   "last_published": {
     "date": "2026-12-06",
-    "time": "0418",
-    "published_at": "2026-12-06T04:18:54.240963+00:00",
-    "story_id": "animal-hummingbird-backwards-flight",
-    "title": "The Tiny Bird That Can Fly Backwards",
-    "caption": "A bird that can fly backwards sounds impossible\u2014until you meet a hummingbird.\n\nThese tiny fliers can hover in front of a flower and then reverse away. Their wing mechanics give them flight control that other birds simply don't have.\n\nIf you could borrow one hummingbird ability for a day, would you choose hovering or backwards flight? \ud83c\udf3a",
+    "time": "1357",
+    "published_at": "2026-12-06T13:57:44.392678+00:00",
+    "story_id": "animal-honeybee-dance-map",
+    "title": "Honeybees Give Directions by Dancing",
+    "caption": "Imagine finding a brilliant caf\u00e9, then returning home and dancing out a map so your friends can find it.\n\nThat's the basic idea behind the honeybee waggle dance. Its angle communicates direction relative to the Sun, while the duration of the waggle run helps indicate distance.\n\nNature has built a navigation system on a dance floor. \ud83d\udc1d",
     "hashtags": [
-      "#Hummingbird",
-      "#BirdFacts",
-      "#BirdsOfTheWorld",
-      "#NatureIsAmazing",
+      "#HoneyBees",
+      "#BeeFacts",
+      "#InsectFacts",
+      "#NatureCommunication",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: UC Davis Hummingbird Health and Conservation Program, Interesting Facts on Hummingbirds; BBC Earth, Hummingbird Facts.",
-    "media_folder": "media/2026-12-06/0418-47607569952-animal-hummingbird-backwards-flight",
-    "instagram_media_id": "17977217694189306"
+    "source_note": "Animal fact sources: NC State Extension, The Honey Bee Dance Language; Riley et al., Nature (2005), The flight paths of honeybees recruited by the waggle dance.",
+    "media_folder": "media/2026-12-06/1357-47657978495-animal-honeybee-dance-map",
+    "instagram_media_id": "17959607373034828"
   },
   "published_history": [
     {
@@ -264,6 +276,24 @@
       "source_note": "Animal fact sources: UC Davis Hummingbird Health and Conservation Program, Interesting Facts on Hummingbirds; BBC Earth, Hummingbird Facts.",
       "media_folder": "media/2026-12-06/0418-47607569952-animal-hummingbird-backwards-flight",
       "instagram_media_id": "17977217694189306"
+    },
+    {
+      "date": "2026-12-06",
+      "time": "1357",
+      "published_at": "2026-12-06T13:57:44.392678+00:00",
+      "story_id": "animal-honeybee-dance-map",
+      "title": "Honeybees Give Directions by Dancing",
+      "caption": "Imagine finding a brilliant caf\u00e9, then returning home and dancing out a map so your friends can find it.\n\nThat's the basic idea behind the honeybee waggle dance. Its angle communicates direction relative to the Sun, while the duration of the waggle run helps indicate distance.\n\nNature has built a navigation system on a dance floor. \ud83d\udc1d",
+      "hashtags": [
+        "#HoneyBees",
+        "#BeeFacts",
+        "#InsectFacts",
+        "#NatureCommunication",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: NC State Extension, The Honey Bee Dance Language; Riley et al., Nature (2005), The flight paths of honeybees recruited by the waggle dance.",
+      "media_folder": "media/2026-12-06/1357-47657978495-animal-honeybee-dance-map",
+      "instagram_media_id": "17959607373034828"
     }
   ]
 }
