@@ -10,7 +10,8 @@
     "animal-hummingbird-backwards-flight",
     "animal-honeybee-dance-map",
     "animal-crows-remember-faces",
-    "animal-wombat-cube-poop"
+    "animal-wombat-cube-poop",
+    "animal-butterfly-tastes-with-feet"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -56,7 +57,11 @@
     "wombat-only-known-cubic-feces-animal",
     "wombat-cube-shape-formed-in-colon",
     "wombat-intestinal-tissue-variable-stiffness",
-    "wombat-droppings-scent-marking-territory"
+    "wombat-droppings-scent-marking-territory",
+    "butterflies-taste-through-feet-receptors",
+    "female-butterflies-assess-host-plants-before-eggs",
+    "caterpillars-specialized-host-plant-diets",
+    "butterflies-use-antennae-for-smell"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -69,7 +74,8 @@
     "47184f0c2b2d99fbd089184e67fa179d0f6bce0123800bf202bcbdb449b706ca",
     "9c71ba3400d20fe8362cab6bea635bb70c8c5a5e43f060aa5bbda4fb9360a732",
     "d5e246f408afc5c74ba9dfa5988fc6f999e2ce8993f4d1e35d2d4fa3302d538c",
-    "e3eaeb4c8994bdd1a0801e3a09a39e3c49d61dbd8759a0a55d2e23a9821b1d30"
+    "e3eaeb4c8994bdd1a0801e3a09a39e3c49d61dbd8759a0a55d2e23a9821b1d30",
+    "93b35d164b2aaf4e1a743ee1f4dec5a1e7a791b116ae5636c2c1ee0093007e0c"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -136,25 +142,31 @@
     "Wombat Faeces.jpg",
     "Vale of Belvoir conservation area. Wombat burrow.jpg",
     "Australia 1974 20 Cent Stamp Common Wombat (Vombatus ursinus) AU 561.jpg",
-    "Common wombat (Vombatus ursinus tasmaniensis) juvenile Maria Island.jpg"
+    "Common wombat (Vombatus ursinus tasmaniensis) juvenile Maria Island.jpg",
+    "Aptenodytes patagonicus (feet).jpg",
+    "Asclepias syriaca, Common Milkweed, Howard County, MD, Helen Lowe Metzman 2017-07-19-13.07.20 ZS PMax UDR (39262031285).jpg",
+    "Citrus swallowtail Christmas butterfly (Princeps papilio demodocus) 04.jpg",
+    "Brimstone butterfly with coiled proboscis in Tilehurst, Berkshire - geograph.org.uk - 3622306.jpg",
+    "Grey Butterfly Macro Bangladesh.jpg",
+    "Butterfly laying eggs underneath a leaf.jpg"
   ],
   "last_published": {
     "date": "2026-12-07",
-    "time": "0348",
-    "published_at": "2026-12-07T03:48:01.631734+00:00",
-    "story_id": "animal-wombat-cube-poop",
-    "title": "Wombats Really Do Poop Cubes",
-    "caption": "We promise this is a real science story: wombats produce cube-shaped droppings.\n\nThe cubes form in the intestine, where regions of different stiffness help shape the material. Scientists think the shape is useful because wombats leave droppings as scent marks\u2014and cubes are less likely to roll away.\n\nNature really did choose geometry. \ud83e\uddca",
+    "time": "1619",
+    "published_at": "2026-12-07T16:19:54.052386+00:00",
+    "story_id": "animal-butterfly-tastes-with-feet",
+    "title": "Butterflies Taste With Their Feet",
+    "caption": "Butterflies don't need to take a bite to find out whether a leaf is right for their babies. They can taste it with their feet.\n\nTaste receptors on their feet help them assess plants before laying eggs. That's important because many caterpillars can eat only certain host plants.\n\nA butterfly's landing is also a little chemistry test. \ud83e\udd8b",
     "hashtags": [
-      "#Wombat",
-      "#WeirdAnimalFacts",
-      "#WildlifeFacts",
-      "#AnimalKingdom",
+      "#ButterflyFacts",
+      "#InsectFacts",
+      "#NatureIsAmazing",
+      "#Pollinators",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: Georgia Institute of Technology, Studying Wombats' Cubic Poop (2019); Yang et al., Soft Matter (2021), How the wombat got its cubes.",
-    "media_folder": "media/2026-12-07/0348-47744827423-animal-wombat-cube-poop",
-    "instagram_media_id": "18023129687957704"
+    "source_note": "Animal fact sources: San Diego Zoo Wildlife Alliance, Butterfly, Moth, and Skipper; National Geographic, Some Insects Taste With Their Feet and Hear With Their Wings.",
+    "media_folder": "media/2026-12-07/1619-47865044538-animal-butterfly-tastes-with-feet",
+    "instagram_media_id": "18102573353440470"
   },
   "published_history": [
     {
@@ -354,6 +366,24 @@
       "source_note": "Animal fact sources: Georgia Institute of Technology, Studying Wombats' Cubic Poop (2019); Yang et al., Soft Matter (2021), How the wombat got its cubes.",
       "media_folder": "media/2026-12-07/0348-47744827423-animal-wombat-cube-poop",
       "instagram_media_id": "18023129687957704"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "1619",
+      "published_at": "2026-12-07T16:19:54.052386+00:00",
+      "story_id": "animal-butterfly-tastes-with-feet",
+      "title": "Butterflies Taste With Their Feet",
+      "caption": "Butterflies don't need to take a bite to find out whether a leaf is right for their babies. They can taste it with their feet.\n\nTaste receptors on their feet help them assess plants before laying eggs. That's important because many caterpillars can eat only certain host plants.\n\nA butterfly's landing is also a little chemistry test. \ud83e\udd8b",
+      "hashtags": [
+        "#ButterflyFacts",
+        "#InsectFacts",
+        "#NatureIsAmazing",
+        "#Pollinators",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: San Diego Zoo Wildlife Alliance, Butterfly, Moth, and Skipper; National Geographic, Some Insects Taste With Their Feet and Hear With Their Wings.",
+      "media_folder": "media/2026-12-07/1619-47865044538-animal-butterfly-tastes-with-feet",
+      "instagram_media_id": "18102573353440470"
     }
   ]
 }
