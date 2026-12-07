@@ -9,7 +9,8 @@
     "animal-octopus-three-hearts",
     "animal-hummingbird-backwards-flight",
     "animal-honeybee-dance-map",
-    "animal-crows-remember-faces"
+    "animal-crows-remember-faces",
+    "animal-wombat-cube-poop"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -51,7 +52,11 @@
     "crow-recognizes-familiar-human-faces",
     "crow-learns-threatening-and-caring-face-associations",
     "crow-face-memory-years-after-encounter",
-    "crow-brain-processes-familiar-human-faces"
+    "crow-brain-processes-familiar-human-faces",
+    "wombat-only-known-cubic-feces-animal",
+    "wombat-cube-shape-formed-in-colon",
+    "wombat-intestinal-tissue-variable-stiffness",
+    "wombat-droppings-scent-marking-territory"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -63,7 +68,8 @@
     "7e2694c479fd58ae1a850be27dd421d5a14cb12cd295577ccedc779b526f78cc",
     "47184f0c2b2d99fbd089184e67fa179d0f6bce0123800bf202bcbdb449b706ca",
     "9c71ba3400d20fe8362cab6bea635bb70c8c5a5e43f060aa5bbda4fb9360a732",
-    "d5e246f408afc5c74ba9dfa5988fc6f999e2ce8993f4d1e35d2d4fa3302d538c"
+    "d5e246f408afc5c74ba9dfa5988fc6f999e2ce8993f4d1e35d2d4fa3302d538c",
+    "e3eaeb4c8994bdd1a0801e3a09a39e3c49d61dbd8759a0a55d2e23a9821b1d30"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -124,25 +130,31 @@
     "Japanese - Kozuka with a Crow and Heron in a Willow Tree - Walters 51848.jpg",
     "Pied Crow in Queen Elizabeth National Park.jpg",
     "Torresian crow and willy wagtail 7th Brigade Park Chermside P1010686.jpg",
-    "Sky Glider.jpg"
+    "Sky Glider.jpg",
+    "A-10 bares its teeth (14801945602).jpg",
+    "Southern hairy-nosed wombat walking in grass - DPLA - a64114384ed7ab41ec32da0aef0c0a03.jpg",
+    "Wombat Faeces.jpg",
+    "Vale of Belvoir conservation area. Wombat burrow.jpg",
+    "Australia 1974 20 Cent Stamp Common Wombat (Vombatus ursinus) AU 561.jpg",
+    "Common wombat (Vombatus ursinus tasmaniensis) juvenile Maria Island.jpg"
   ],
   "last_published": {
-    "date": "2026-12-06",
-    "time": "2204",
-    "published_at": "2026-12-06T22:04:56.353971+00:00",
-    "story_id": "animal-crows-remember-faces",
-    "title": "Crows Can Remember a Human Face for Years",
-    "caption": "That crow watching you from a lamp post might be more observant than you realise.\n\nResearch from the University of Washington found that crows can learn to recognise particular human faces and remember them for years. In the study, the birds responded differently to faces associated with a threatening or caring experience.\n\nWould you rather have a crow remember you as a friend\u2014or an enemy? \ud83d\udc26\u200d\u2b1b",
+    "date": "2026-12-07",
+    "time": "0348",
+    "published_at": "2026-12-07T03:48:01.631734+00:00",
+    "story_id": "animal-wombat-cube-poop",
+    "title": "Wombats Really Do Poop Cubes",
+    "caption": "We promise this is a real science story: wombats produce cube-shaped droppings.\n\nThe cubes form in the intestine, where regions of different stiffness help shape the material. Scientists think the shape is useful because wombats leave droppings as scent marks\u2014and cubes are less likely to roll away.\n\nNature really did choose geometry. \ud83e\uddca",
     "hashtags": [
-      "#CrowFacts",
-      "#BirdIntelligence",
-      "#BirdFacts",
-      "#WildlifeWonder",
+      "#Wombat",
+      "#WeirdAnimalFacts",
+      "#WildlifeFacts",
+      "#AnimalKingdom",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: Marzluff et al., Proceedings of the National Academy of Sciences (2012), Brain imaging reveals neuronal circuitry underlying the crow's perception of human faces.",
-    "media_folder": "media/2026-12-06/2204-47707823711-animal-crows-remember-faces",
-    "instagram_media_id": "18110381666340837"
+    "source_note": "Animal fact sources: Georgia Institute of Technology, Studying Wombats' Cubic Poop (2019); Yang et al., Soft Matter (2021), How the wombat got its cubes.",
+    "media_folder": "media/2026-12-07/0348-47744827423-animal-wombat-cube-poop",
+    "instagram_media_id": "18023129687957704"
   },
   "published_history": [
     {
@@ -324,6 +336,24 @@
       "source_note": "Animal fact sources: Marzluff et al., Proceedings of the National Academy of Sciences (2012), Brain imaging reveals neuronal circuitry underlying the crow's perception of human faces.",
       "media_folder": "media/2026-12-06/2204-47707823711-animal-crows-remember-faces",
       "instagram_media_id": "18110381666340837"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "0348",
+      "published_at": "2026-12-07T03:48:01.631734+00:00",
+      "story_id": "animal-wombat-cube-poop",
+      "title": "Wombats Really Do Poop Cubes",
+      "caption": "We promise this is a real science story: wombats produce cube-shaped droppings.\n\nThe cubes form in the intestine, where regions of different stiffness help shape the material. Scientists think the shape is useful because wombats leave droppings as scent marks\u2014and cubes are less likely to roll away.\n\nNature really did choose geometry. \ud83e\uddca",
+      "hashtags": [
+        "#Wombat",
+        "#WeirdAnimalFacts",
+        "#WildlifeFacts",
+        "#AnimalKingdom",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: Georgia Institute of Technology, Studying Wombats' Cubic Poop (2019); Yang et al., Soft Matter (2021), How the wombat got its cubes.",
+      "media_folder": "media/2026-12-07/0348-47744827423-animal-wombat-cube-poop",
+      "instagram_media_id": "18023129687957704"
     }
   ]
 }
