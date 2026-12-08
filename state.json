@@ -11,7 +11,8 @@
     "animal-honeybee-dance-map",
     "animal-crows-remember-faces",
     "animal-wombat-cube-poop",
-    "animal-butterfly-tastes-with-feet"
+    "animal-butterfly-tastes-with-feet",
+    "animal-elephants-hear-infrasound"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -61,7 +62,11 @@
     "butterflies-taste-through-feet-receptors",
     "female-butterflies-assess-host-plants-before-eggs",
     "caterpillars-specialized-host-plant-diets",
-    "butterflies-use-antennae-for-smell"
+    "butterflies-use-antennae-for-smell",
+    "elephant-rumbles-include-infrasound",
+    "elephant-low-frequency-calls-travel-far",
+    "elephants-use-rumbles-social-communication",
+    "elephant-infrasound-below-human-hearing"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -75,7 +80,8 @@
     "9c71ba3400d20fe8362cab6bea635bb70c8c5a5e43f060aa5bbda4fb9360a732",
     "d5e246f408afc5c74ba9dfa5988fc6f999e2ce8993f4d1e35d2d4fa3302d538c",
     "e3eaeb4c8994bdd1a0801e3a09a39e3c49d61dbd8759a0a55d2e23a9821b1d30",
-    "93b35d164b2aaf4e1a743ee1f4dec5a1e7a791b116ae5636c2c1ee0093007e0c"
+    "93b35d164b2aaf4e1a743ee1f4dec5a1e7a791b116ae5636c2c1ee0093007e0c",
+    "4763d3170e2cde03a5893dfada74fd1777a38d507f318340e5b0452fa0c92999"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -148,25 +154,31 @@
     "Citrus swallowtail Christmas butterfly (Princeps papilio demodocus) 04.jpg",
     "Brimstone butterfly with coiled proboscis in Tilehurst, Berkshire - geograph.org.uk - 3622306.jpg",
     "Grey Butterfly Macro Bangladesh.jpg",
-    "Butterfly laying eggs underneath a leaf.jpg"
+    "Butterfly laying eggs underneath a leaf.jpg",
+    "Day 59 Savanna Elephants (Loxodonta africana) family herd ... (53337336158).jpg",
+    "Asian elephant close up - DPLA - 253bcf67244e460eeaac0f59535ec593.jpg",
+    "African forest elephant emerging from rainforest at Dzanga Bai.jpg",
+    "Wild Elephant Herd Walking Across Green Open Fields.jpg",
+    "Mother Calf African Bush Elephant Kafue Jul23 A7C 05569.jpg",
+    "Loxodonta africana nasal rumble visualized with acoustic camera (25fps) - pone.0048907.s001.ogv"
   ],
   "last_published": {
-    "date": "2026-12-07",
-    "time": "1619",
-    "published_at": "2026-12-07T16:19:54.052386+00:00",
-    "story_id": "animal-butterfly-tastes-with-feet",
-    "title": "Butterflies Taste With Their Feet",
-    "caption": "Butterflies don't need to take a bite to find out whether a leaf is right for their babies. They can taste it with their feet.\n\nTaste receptors on their feet help them assess plants before laying eggs. That's important because many caterpillars can eat only certain host plants.\n\nA butterfly's landing is also a little chemistry test. \ud83e\udd8b",
+    "date": "2026-12-08",
+    "time": "0527",
+    "published_at": "2026-12-08T05:27:14.028176+00:00",
+    "story_id": "animal-elephants-hear-infrasound",
+    "title": "Elephants Can Communicate With Sounds We Can't Hear",
+    "caption": "An elephant may be communicating nearby without you hearing the full message.\n\nElephants produce very low-frequency rumbles, including infrasound below the lower limit of human hearing. These sounds can travel over long distances and help elephants communicate across their habitat.\n\nA forest conversation happening just outside our hearing range. \ud83d\udc18",
     "hashtags": [
-      "#ButterflyFacts",
-      "#InsectFacts",
-      "#NatureIsAmazing",
-      "#Pollinators",
+      "#ElephantFacts",
+      "#AnimalCommunication",
+      "#WildlifeFacts",
+      "#NatureScience",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: San Diego Zoo Wildlife Alliance, Butterfly, Moth, and Skipper; National Geographic, Some Insects Taste With Their Feet and Hear With Their Wings.",
-    "media_folder": "media/2026-12-07/1619-47865044538-animal-butterfly-tastes-with-feet",
-    "instagram_media_id": "18102573353440470"
+    "source_note": "Animal fact sources: Cornell University's K. Lisa Yang Center for Conservation Bioacoustics, Elephant Sound and Infrasound.",
+    "media_folder": "media/2026-12-08/0527-47994345456-animal-elephants-hear-infrasound",
+    "instagram_media_id": "17994313020116892"
   },
   "published_history": [
     {
@@ -384,6 +396,24 @@
       "source_note": "Animal fact sources: San Diego Zoo Wildlife Alliance, Butterfly, Moth, and Skipper; National Geographic, Some Insects Taste With Their Feet and Hear With Their Wings.",
       "media_folder": "media/2026-12-07/1619-47865044538-animal-butterfly-tastes-with-feet",
       "instagram_media_id": "18102573353440470"
+    },
+    {
+      "date": "2026-12-08",
+      "time": "0527",
+      "published_at": "2026-12-08T05:27:14.028176+00:00",
+      "story_id": "animal-elephants-hear-infrasound",
+      "title": "Elephants Can Communicate With Sounds We Can't Hear",
+      "caption": "An elephant may be communicating nearby without you hearing the full message.\n\nElephants produce very low-frequency rumbles, including infrasound below the lower limit of human hearing. These sounds can travel over long distances and help elephants communicate across their habitat.\n\nA forest conversation happening just outside our hearing range. \ud83d\udc18",
+      "hashtags": [
+        "#ElephantFacts",
+        "#AnimalCommunication",
+        "#WildlifeFacts",
+        "#NatureScience",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: Cornell University's K. Lisa Yang Center for Conservation Bioacoustics, Elephant Sound and Infrasound.",
+      "media_folder": "media/2026-12-08/0527-47994345456-animal-elephants-hear-infrasound",
+      "instagram_media_id": "17994313020116892"
     }
   ]
 }
