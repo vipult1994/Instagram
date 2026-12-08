@@ -12,7 +12,8 @@
     "animal-crows-remember-faces",
     "animal-wombat-cube-poop",
     "animal-butterfly-tastes-with-feet",
-    "animal-elephants-hear-infrasound"
+    "animal-elephants-hear-infrasound",
+    "animal-dolphin-signature-whistles"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -66,7 +67,11 @@
     "elephant-rumbles-include-infrasound",
     "elephant-low-frequency-calls-travel-far",
     "elephants-use-rumbles-social-communication",
-    "elephant-infrasound-below-human-hearing"
+    "elephant-infrasound-below-human-hearing",
+    "bottlenose-dolphin-individual-signature-whistles",
+    "dolphin-signature-whistle-identity-signal",
+    "dolphins-copy-signature-whistles",
+    "wild-dolphins-respond-to-own-whistle-copy"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -81,7 +86,8 @@
     "d5e246f408afc5c74ba9dfa5988fc6f999e2ce8993f4d1e35d2d4fa3302d538c",
     "e3eaeb4c8994bdd1a0801e3a09a39e3c49d61dbd8759a0a55d2e23a9821b1d30",
     "93b35d164b2aaf4e1a743ee1f4dec5a1e7a791b116ae5636c2c1ee0093007e0c",
-    "4763d3170e2cde03a5893dfada74fd1777a38d507f318340e5b0452fa0c92999"
+    "4763d3170e2cde03a5893dfada74fd1777a38d507f318340e5b0452fa0c92999",
+    "a3b2eb3741eee00d9fc3de73b1b240a9a88f0ff424834dbd10ca7bb775fa8797"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -160,25 +166,31 @@
     "African forest elephant emerging from rainforest at Dzanga Bai.jpg",
     "Wild Elephant Herd Walking Across Green Open Fields.jpg",
     "Mother Calf African Bush Elephant Kafue Jul23 A7C 05569.jpg",
-    "Loxodonta africana nasal rumble visualized with acoustic camera (25fps) - pone.0048907.s001.ogv"
+    "Loxodonta africana nasal rumble visualized with acoustic camera (25fps) - pone.0048907.s001.ogv",
+    "Bottlenose Dolphins, Amity Point, Stradbroke Island, 2021.jpg",
+    "US Coast Guard, US Navy, Royal Canadian and Royal Danish navy vessels transit Halifax Harbour to open ocean during Operation Nanook 2024 (8603492).jpg",
+    "Underwater view of the sardine run as a dolphin hunts within dense schools of sardines.jpg",
+    "Venus between two dolphins, WB.150.jpg",
+    "Jumping dolphin at Farglory Ocean Park 20080710.jpg",
+    "010 Atlantic bottlenose dolphin jumping at Pelican point Photo by Giles Laurent.jpg"
   ],
   "last_published": {
     "date": "2026-12-08",
-    "time": "0527",
-    "published_at": "2026-12-08T05:27:14.028176+00:00",
-    "story_id": "animal-elephants-hear-infrasound",
-    "title": "Elephants Can Communicate With Sounds We Can't Hear",
-    "caption": "An elephant may be communicating nearby without you hearing the full message.\n\nElephants produce very low-frequency rumbles, including infrasound below the lower limit of human hearing. These sounds can travel over long distances and help elephants communicate across their habitat.\n\nA forest conversation happening just outside our hearing range. \ud83d\udc18",
+    "time": "1712",
+    "published_at": "2026-12-08T17:12:07.961192+00:00",
+    "story_id": "animal-dolphin-signature-whistles",
+    "title": "Dolphins Have Their Own Signature Whistles",
+    "caption": "What if your friends could call you by copying a sound that belongs specifically to you?\n\nBottlenose dolphins develop individual signature whistles. Research has shown that dolphins can copy another dolphin's whistle, and wild dolphins responded to copies of their own.\n\nThe ocean might have more name-calling than we imagined. \ud83d\udc2c",
     "hashtags": [
-      "#ElephantFacts",
+      "#DolphinFacts",
+      "#OceanLife",
       "#AnimalCommunication",
-      "#WildlifeFacts",
-      "#NatureScience",
+      "#MarineBiology",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: Cornell University's K. Lisa Yang Center for Conservation Bioacoustics, Elephant Sound and Infrasound.",
-    "media_folder": "media/2026-12-08/0527-47994345456-animal-elephants-hear-infrasound",
-    "instagram_media_id": "17994313020116892"
+    "source_note": "Animal fact sources: King & Janik, Proceedings of the National Academy of Sciences (2013), Bottlenose dolphins can use learned vocal labels to address each other.",
+    "media_folder": "media/2026-12-08/1712-48115328007-animal-dolphin-signature-whistles",
+    "instagram_media_id": "17979928620177480"
   },
   "published_history": [
     {
@@ -414,6 +426,24 @@
       "source_note": "Animal fact sources: Cornell University's K. Lisa Yang Center for Conservation Bioacoustics, Elephant Sound and Infrasound.",
       "media_folder": "media/2026-12-08/0527-47994345456-animal-elephants-hear-infrasound",
       "instagram_media_id": "17994313020116892"
+    },
+    {
+      "date": "2026-12-08",
+      "time": "1712",
+      "published_at": "2026-12-08T17:12:07.961192+00:00",
+      "story_id": "animal-dolphin-signature-whistles",
+      "title": "Dolphins Have Their Own Signature Whistles",
+      "caption": "What if your friends could call you by copying a sound that belongs specifically to you?\n\nBottlenose dolphins develop individual signature whistles. Research has shown that dolphins can copy another dolphin's whistle, and wild dolphins responded to copies of their own.\n\nThe ocean might have more name-calling than we imagined. \ud83d\udc2c",
+      "hashtags": [
+        "#DolphinFacts",
+        "#OceanLife",
+        "#AnimalCommunication",
+        "#MarineBiology",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: King & Janik, Proceedings of the National Academy of Sciences (2013), Bottlenose dolphins can use learned vocal labels to address each other.",
+      "media_folder": "media/2026-12-08/1712-48115328007-animal-dolphin-signature-whistles",
+      "instagram_media_id": "17979928620177480"
     }
   ]
 }
