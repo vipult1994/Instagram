@@ -13,7 +13,8 @@
     "animal-wombat-cube-poop",
     "animal-butterfly-tastes-with-feet",
     "animal-elephants-hear-infrasound",
-    "animal-dolphin-signature-whistles"
+    "animal-dolphin-signature-whistles",
+    "animal-archerfish-water-shots"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -71,7 +72,11 @@
     "bottlenose-dolphin-individual-signature-whistles",
     "dolphin-signature-whistle-identity-signal",
     "dolphins-copy-signature-whistles",
-    "wild-dolphins-respond-to-own-whistle-copy"
+    "wild-dolphins-respond-to-own-whistle-copy",
+    "archerfish-shoot-water-jets-at-aerial-prey",
+    "archerfish-aim-across-air-water-boundary",
+    "archerfish-adjusts-shots-to-changing-conditions",
+    "archerfish-water-jet-knocks-prey-into-water"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -87,7 +92,8 @@
     "e3eaeb4c8994bdd1a0801e3a09a39e3c49d61dbd8759a0a55d2e23a9821b1d30",
     "93b35d164b2aaf4e1a743ee1f4dec5a1e7a791b116ae5636c2c1ee0093007e0c",
     "4763d3170e2cde03a5893dfada74fd1777a38d507f318340e5b0452fa0c92999",
-    "a3b2eb3741eee00d9fc3de73b1b240a9a88f0ff424834dbd10ca7bb775fa8797"
+    "a3b2eb3741eee00d9fc3de73b1b240a9a88f0ff424834dbd10ca7bb775fa8797",
+    "529d54ce3641b1628ed5d981b769a4306cffd873cef36c2697bfbe38ca4984bb"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -172,25 +178,29 @@
     "Underwater view of the sardine run as a dolphin hunts within dense schools of sardines.jpg",
     "Venus between two dolphins, WB.150.jpg",
     "Jumping dolphin at Farglory Ocean Park 20080710.jpg",
-    "010 Atlantic bottlenose dolphin jumping at Pelican point Photo by Giles Laurent.jpg"
+    "010 Atlantic bottlenose dolphin jumping at Pelican point Photo by Giles Laurent.jpg",
+    "Archerfish (PSF).png",
+    "Milwaukee County Zoo August 2022 096 (archer fish).jpg",
+    "Toxotes jaculatrix.jpg",
+    "ArcherFish.jpg"
   ],
   "last_published": {
-    "date": "2026-12-08",
-    "time": "1712",
-    "published_at": "2026-12-08T17:12:07.961192+00:00",
-    "story_id": "animal-dolphin-signature-whistles",
-    "title": "Dolphins Have Their Own Signature Whistles",
-    "caption": "What if your friends could call you by copying a sound that belongs specifically to you?\n\nBottlenose dolphins develop individual signature whistles. Research has shown that dolphins can copy another dolphin's whistle, and wild dolphins responded to copies of their own.\n\nThe ocean might have more name-calling than we imagined. \ud83d\udc2c",
+    "date": "2026-12-14",
+    "time": "2328",
+    "published_at": "2026-12-14T23:28:53.620017+00:00",
+    "story_id": "animal-archerfish-water-shots",
+    "title": "The Fish That Shoots Water Like a Tiny Water Pistol",
+    "caption": "Meet the archerfish: a fish that hunts insects by shooting them with a jet of water.\n\nIts target is often above the surface, so it has to compensate for the way light bends as it passes between water and air. Studies show these fish can adjust their shots as conditions change.\n\nTiny aquatic sharpshooter\u2014or nature's water pistol? \ud83c\udfaf",
     "hashtags": [
-      "#DolphinFacts",
-      "#OceanLife",
-      "#AnimalCommunication",
-      "#MarineBiology",
+      "#Archerfish",
+      "#FishFacts",
+      "#AnimalAbilities",
+      "#WildlifeScience",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: King & Janik, Proceedings of the National Academy of Sciences (2013), Bottlenose dolphins can use learned vocal labels to address each other.",
-    "media_folder": "media/2026-12-08/1712-48115328007-animal-dolphin-signature-whistles",
-    "instagram_media_id": "17979928620177480"
+    "source_note": "Animal fact sources: Volotsky, Donchin & Segev, eLife (2024), The archerfish uses motor adaptation in shooting to correct for changing physical conditions; Journal of Experimental Biology (2017), Archerfish use their shooting technique to produce adaptive underwater jets.",
+    "media_folder": "media/2026-12-14/2328-49419695644-animal-archerfish-water-shots",
+    "instagram_media_id": "18024767633732368"
   },
   "published_history": [
     {
@@ -444,6 +454,24 @@
       "source_note": "Animal fact sources: King & Janik, Proceedings of the National Academy of Sciences (2013), Bottlenose dolphins can use learned vocal labels to address each other.",
       "media_folder": "media/2026-12-08/1712-48115328007-animal-dolphin-signature-whistles",
       "instagram_media_id": "17979928620177480"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "2328",
+      "published_at": "2026-12-14T23:28:53.620017+00:00",
+      "story_id": "animal-archerfish-water-shots",
+      "title": "The Fish That Shoots Water Like a Tiny Water Pistol",
+      "caption": "Meet the archerfish: a fish that hunts insects by shooting them with a jet of water.\n\nIts target is often above the surface, so it has to compensate for the way light bends as it passes between water and air. Studies show these fish can adjust their shots as conditions change.\n\nTiny aquatic sharpshooter\u2014or nature's water pistol? \ud83c\udfaf",
+      "hashtags": [
+        "#Archerfish",
+        "#FishFacts",
+        "#AnimalAbilities",
+        "#WildlifeScience",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: Volotsky, Donchin & Segev, eLife (2024), The archerfish uses motor adaptation in shooting to correct for changing physical conditions; Journal of Experimental Biology (2017), Archerfish use their shooting technique to produce adaptive underwater jets.",
+      "media_folder": "media/2026-12-14/2328-49419695644-animal-archerfish-water-shots",
+      "instagram_media_id": "18024767633732368"
     }
   ]
 }
