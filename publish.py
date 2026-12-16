@@ -195,9 +195,16 @@ def allowed_license(name):
     )
 
 
+def commons_title_key(title):
+    """Normalize Commons titles so 'File:' prefixes and spacing cannot bypass deduplication."""
+    value = str(title or "").strip().replace("_", " ")
+    value = re.sub(r"^File:", "", value, flags=re.IGNORECASE)
+    return re.sub(r"\\s+", " ", value).casefold()
+
+
 def commons_artwork(query, excluded_titles=None):
     """Fetch a licensed Commons image and reject document thumbnails or unrelated titles."""
-    excluded_titles = excluded_titles or set()
+    excluded_titles = {commons_title_key(title) for title in (excluded_titles or set())}
     stop_words = {
         "the", "and", "for", "with", "from", "into", "that", "this", "ancient",
         "painting", "sculpture", "artifact", "artefact", "image", "illustration",
@@ -224,7 +231,7 @@ def commons_artwork(query, excluded_titles=None):
             hits = search.json().get("query", {}).get("search", [])
             titles = [hit.get("title") for hit in hits if hit.get("title")]
             print(f"Commons search {query!r}: {len(titles)} file candidates")
-        titles = [title for title in titles if title not in excluded_titles]
+        titles = [title for title in titles if commons_title_key(title) not in excluded_titles]
         if not titles:
             return None
 
