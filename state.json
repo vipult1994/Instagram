@@ -14,7 +14,8 @@
     "animal-butterfly-tastes-with-feet",
     "animal-elephants-hear-infrasound",
     "animal-dolphin-signature-whistles",
-    "animal-archerfish-water-shots"
+    "animal-archerfish-water-shots",
+    "animal-lyrebird-sound-mimic"
   ],
   "published_fact_ids": [
     "persephone-myth-demeter-withholds-harvest",
@@ -76,7 +77,11 @@
     "archerfish-shoot-water-jets-at-aerial-prey",
     "archerfish-aim-across-air-water-boundary",
     "archerfish-adjusts-shots-to-changing-conditions",
-    "archerfish-water-jet-knocks-prey-into-water"
+    "archerfish-water-jet-knocks-prey-into-water",
+    "superb-lyrebird-mimics-bird-calls",
+    "male-lyrebird-mimics-mobbing-flock-alarm-calls",
+    "lyrebird-acoustic-illusion-during-courtship",
+    "lyrebird-alarm-call-mimicry-courtship-behaviour"
   ],
   "published_content_hashes": [
     "a43100f9fb2b287930ae0f33094885ef30f59f9bf7227d474b80551d50747ce2",
@@ -93,7 +98,8 @@
     "93b35d164b2aaf4e1a743ee1f4dec5a1e7a791b116ae5636c2c1ee0093007e0c",
     "4763d3170e2cde03a5893dfada74fd1777a38d507f318340e5b0452fa0c92999",
     "a3b2eb3741eee00d9fc3de73b1b240a9a88f0ff424834dbd10ca7bb775fa8797",
-    "529d54ce3641b1628ed5d981b769a4306cffd873cef36c2697bfbe38ca4984bb"
+    "529d54ce3641b1628ed5d981b769a4306cffd873cef36c2697bfbe38ca4984bb",
+    "b9b4efda841986d498983acdb25f4d66fddafebb1750274e3a2a14abbf043b52"
   ],
   "published_image_titles": [
     "Bartholomeus Spranger - The Rape of Persephone.jpg",
@@ -182,25 +188,31 @@
     "Archerfish (PSF).png",
     "Milwaukee County Zoo August 2022 096 (archer fish).jpg",
     "Toxotes jaculatrix.jpg",
-    "ArcherFish.jpg"
+    "ArcherFish.jpg",
+    "Superb lyrebird (Menura novaehollandiae) range map.png",
+    "CSIRO ScienceImage 10356 Superb Lyrebird.jpg",
+    "Superb Lyrebird (Menura novaehollandiae) (30571971863).jpg",
+    "Superb Lyrebird (12947687595).jpg",
+    "Lyrebird Track, Dandenong Ranges National Park.jpg",
+    "The elusive Superb Lyrebird - 007 Male singing (25817132292).jpg"
   ],
   "last_published": {
-    "date": "2026-12-14",
-    "time": "2328",
-    "published_at": "2026-12-14T23:28:53.620017+00:00",
-    "story_id": "animal-archerfish-water-shots",
-    "title": "The Fish That Shoots Water Like a Tiny Water Pistol",
-    "caption": "Meet the archerfish: a fish that hunts insects by shooting them with a jet of water.\n\nIts target is often above the surface, so it has to compensate for the way light bends as it passes between water and air. Studies show these fish can adjust their shots as conditions change.\n\nTiny aquatic sharpshooter\u2014or nature's water pistol? \ud83c\udfaf",
+    "date": "2026-12-18",
+    "time": "2227",
+    "published_at": "2026-12-18T22:27:25.481338+00:00",
+    "story_id": "animal-lyrebird-sound-mimic",
+    "title": "The Lyrebird Can Fake an Entire Alarmed Bird Crowd",
+    "caption": "The superb lyrebird is already a world-class sound mimic. But researchers discovered an especially surprising trick: males can imitate the alarm calls of a mixed-species flock during courtship.\n\nIt creates the acoustic illusion of a noisy group of birds reacting to a predator. Nature's sound effects department is working overtime. \ud83c\udfb6\n\nWhat sound would you ask a lyrebird to copy?",
     "hashtags": [
-      "#Archerfish",
-      "#FishFacts",
-      "#AnimalAbilities",
-      "#WildlifeScience",
+      "#Lyrebird",
+      "#BirdFacts",
+      "#BirdMimicry",
+      "#WildlifeWonder",
       "#LiveLightLegends"
     ],
-    "source_note": "Animal fact sources: Volotsky, Donchin & Segev, eLife (2024), The archerfish uses motor adaptation in shooting to correct for changing physical conditions; Journal of Experimental Biology (2017), Archerfish use their shooting technique to produce adaptive underwater jets.",
-    "media_folder": "media/2026-12-14/2328-49419695644-animal-archerfish-water-shots",
-    "instagram_media_id": "18024767633732368"
+    "source_note": "Animal fact sources: Dalziell et al., Current Biology (2021); Cornell Chronicle, Male lyrebirds snare mates with acoustic illusion.",
+    "media_folder": "media/2026-12-18/2227-50401564529-animal-lyrebird-sound-mimic",
+    "instagram_media_id": "17920771440555740"
   },
   "published_history": [
     {
@@ -472,6 +484,24 @@
       "source_note": "Animal fact sources: Volotsky, Donchin & Segev, eLife (2024), The archerfish uses motor adaptation in shooting to correct for changing physical conditions; Journal of Experimental Biology (2017), Archerfish use their shooting technique to produce adaptive underwater jets.",
       "media_folder": "media/2026-12-14/2328-49419695644-animal-archerfish-water-shots",
       "instagram_media_id": "18024767633732368"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "2227",
+      "published_at": "2026-12-18T22:27:25.481338+00:00",
+      "story_id": "animal-lyrebird-sound-mimic",
+      "title": "The Lyrebird Can Fake an Entire Alarmed Bird Crowd",
+      "caption": "The superb lyrebird is already a world-class sound mimic. But researchers discovered an especially surprising trick: males can imitate the alarm calls of a mixed-species flock during courtship.\n\nIt creates the acoustic illusion of a noisy group of birds reacting to a predator. Nature's sound effects department is working overtime. \ud83c\udfb6\n\nWhat sound would you ask a lyrebird to copy?",
+      "hashtags": [
+        "#Lyrebird",
+        "#BirdFacts",
+        "#BirdMimicry",
+        "#WildlifeWonder",
+        "#LiveLightLegends"
+      ],
+      "source_note": "Animal fact sources: Dalziell et al., Current Biology (2021); Cornell Chronicle, Male lyrebirds snare mates with acoustic illusion.",
+      "media_folder": "media/2026-12-18/2227-50401564529-animal-lyrebird-sound-mimic",
+      "instagram_media_id": "17920771440555740"
     }
   ]
 }
